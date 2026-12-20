@@ -10,11 +10,16 @@
 <meta name="application-name" content="Захира">
 <meta name="apple-mobile-web-app-title" content="Захира">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://nazarovjomijon07-maker.github.io/Zakhira/">
+<meta property="og:url" content="https://nazarovjomijon07-maker.github.io/Zakhira/">
+<meta property="og:image" content="https://nazarovjomijon07-maker.github.io/Zakhira/icon.png">
+<meta property="og:locale" content="tg_TJ">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Захира">
 <meta property="og:title" content="Захира: фармоиши маҳсулот барои мағозаҳо аз склад">
 <meta property="og:description" content="Қайд кун, ки чӣ тамом шуд, ва склад онро меорад. Нархнома, чат ва ҳисобот дар як барнома.">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://nazarovjomijon07-maker.github.io/Zakhira/icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,6 +337,18 @@ D.wh_pick=['Склад','Склад','Warehouse'];
 D.no_wh=['Ҳоло склад сабт нашудааст. Склад бояд аввал сабти ном кунад.','Складов пока нет. Склад должен сначала зарегистрироваться.','No warehouses yet. A warehouse must sign up first.'];
 D.wh_note=['Нарх аз нархномаи склади интихобшуда.','Цены из прайса выбранного склада.','Prices come from the selected warehouse.'];
 D.pay_rej=['рад шуд','отклонён','rejected'];
+D.pm_h=['Роҳҳои пардохт','Способы оплаты','Payment methods'];
+D.pm_none=['Роҳи пардохт ҳоло илова нашудааст. Бо админ тамос гиред.','Способ оплаты пока не добавлен. Свяжитесь с админом.','No payment method yet. Please contact the admin.'];
+D.pm_copy=['Нусха','Копировать','Copy'];
+D.pm_copied=['Нусха шуд','Скопировано','Copied'];
+D.pm_name=['Ном (масалан DC Wallet)','Название (например DC Wallet)','Name (e.g. DC Wallet)'];
+D.pm_num=['Рақами ҳисоб ё телефон','Номер счёта или телефона','Account or phone number'];
+D.pm_holder=['Номи соҳиб','Имя владельца','Account holder'];
+D.pm_add=['Илова кардан','Добавить','Add'];
+D.pm_del=['Нест кардан','Удалить','Delete'];
+D.pm_saved=['Нигоҳ дошта шуд','Сохранено','Saved'];
+D.pm_need=['Ном ва рақамро нависед','Введите название и номер','Enter name and number'];
+D.pay_p2=['Ба яке аз ҳисобҳои зер {0} сомонӣ гузарон ва рамзи гузаронишро дар поён нависед. Админ дар муддати кӯтоҳ тасдиқ мекунад.','Переведи {0} сомони на один из счетов ниже и впиши код перевода. Админ скоро подтвердит.','Send {0} TJS to one of the accounts below and enter the transfer code. The admin confirms shortly.'];
 D.pick_wh_first=['Аввал склад интихоб кунед','Сначала выберите склад','Choose a warehouse first'];
 
 var P={lang:'tg',design:'v2',read:{},wh:{}};
@@ -351,7 +368,7 @@ function dur(ms){var m=Math.max(1,Math.round(ms/MIN));return m<60?m+' '+t('min')
 
 /* ================= state ================= */
 var sb=null,me=null,phase='boot',fatalMsg='';
-var DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[]};
+var DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[],pay:[]};
 var authMode='in',authRole='owner',draft={},walk={};
 var tab='home',lastTab=null,openReq=null,chatReq=null,Q='',busy=false,chan=null,pendingRender=false,rt=null;
 
@@ -359,6 +376,14 @@ function ms(x){return x?Date.parse(x):null}
 function mapStore(x){return {id:x.id,name:x.name,addr:x.address,subEnd:ms(x.sub_end)}}
 function mapWh(x){return {id:x.id,name:x.name,addr:x.address}}
 function mapReq(x){return {id:x.id,storeId:x.store_id,wh:x.warehouse_id,created:ms(x.created_at),status:x.status,items:x.items||[],accTs:ms(x.acc_ts),onTs:ms(x.on_ts),delTs:ms(x.del_ts),paidTs:ms(x.paid_ts)}}
+function payList(rows){var x=rows.filter(function(r){return r.key==='payment_methods'})[0];return x&&Array.isArray(x.value)?x.value:[]}
+function methodsHtml(adm){
+  if(!DB.pay.length)return '<div class="tag bad gap">'+t('pm_none')+'</div>';
+  return DB.pay.map(function(m,i){
+    return '<div class="card tight gap"><div class="row sp"><div class="grow"><div class="gold">'+esc(m.name)+'</div><div style="font-size:18px;letter-spacing:.5px">'+esc(m.number)+'</div>'+(m.holder?'<div class="xs mut">'+esc(m.holder)+'</div>':'')+'</div>'+
+    '<div class="row" style="flex-direction:column;align-items:stretch"><button class="btn sm ghost" data-a="copy" data-n="'+esc(m.number)+'">'+t('pm_copy')+'</button>'+(adm?'<button class="btn sm ghost" data-a="pmdel" data-i="'+i+'">'+t('pm_del')+'</button>':'')+'</div></div></div>';
+  }).join('');
+}
 function mapPay(x){return {id:x.id,storeId:x.store_id,code:x.code,status:x.status,ts:ms(x.created_at)}}
 function store(id){return DB.stores.filter(function(s){return s.id===id})[0]||{id:id,name:'—',addr:'',subEnd:0}}
 function myStore(){return DB.stores.filter(function(s){return s.id===me.storeId})[0]}
@@ -552,7 +577,7 @@ function owner(){
     var pend=pays.filter(function(p){return p.status==='pending'}).length;
     html+='<h2>'+t('sub_h')+'</h2><div class="card"><div class="mut sm">'+t('price_m')+'</div><div class="big">'+FEE+' '+t('cur')+'</div>'+
     '<p class="sm mut gap">'+t('sub_p')+'</p></div>'+
-    '<div class="card"><h3>'+t('pay_h')+'</h3><p class="sm mut gap">'+t('pay_p',FEE)+'</p>'+
+    '<div class="card"><h3>'+t('pay_h')+'</h3><p class="sm mut gap">'+t('pay_p2',FEE)+'</p>'+methodsHtml(false)+
     '<input id="paycode" class="gap" placeholder="'+t('pay_code')+'" autocomplete="off" maxlength="80">'+
     '<button class="btn full gap" data-a="pay" '+(pend?'disabled':'')+'>'+(pend?t('pay_wait'):t('pay_send'))+'</button></div>';
     if(pays.length)html+='<div class="card"><h3>'+t('pay_hist')+'</h3>'+pays.map(function(p){return '<div class="row sp item"><div><div>'+esc(p.code)+'</div><div class="xs mut">'+dateS(p.ts)+'</div></div><span class="tag '+(p.status==='ok'?'ok':p.status==='rejected'?'bad':'')+'">'+(p.status==='ok'?t('pay_ok'):p.status==='rejected'?t('pay_rej'):t('pay_pend'))+'</span></div>'}).join('')+'</div>';
@@ -637,7 +662,12 @@ function admin(){
     }).join('');
   }
   if(tab==='pays'){
-    html+='<h2>'+t('pays_h')+'</h2>';
+    html+='<h2>'+t('pays_h')+'</h2>'+
+    '<div class="card"><h3>'+t('pm_h')+'</h3>'+methodsHtml(true)+
+    '<input id="pm-name" class="gap" placeholder="'+t('pm_name')+'" autocomplete="off" maxlength="40">'+
+    '<input id="pm-num" class="gap" placeholder="'+t('pm_num')+'" autocomplete="off" inputmode="text" maxlength="40">'+
+    '<input id="pm-holder" class="gap" placeholder="'+t('pm_holder')+'" autocomplete="off" maxlength="60">'+
+    '<button class="btn full gap" data-a="pmadd">'+t('pm_add')+'</button></div>';
     if(!pend.length)html+='<div class="empty"><div class="ic">✦</div>'+t('pays_e')+'</div>';
     pend.forEach(function(p){
       var s=store(p.storeId);
@@ -709,9 +739,10 @@ async function loadAll(){
       q(sb.from('requests').select('*').eq('store_id',me.storeId).order('created_at',{ascending:false})),
       q(sb.from('payments').select('*').eq('store_id',me.storeId).order('created_at',{ascending:false})),
       q(sb.from('messages').select('*').order('created_at',{ascending:true})),
-      loadProducts()
+      loadProducts(),
+      q(sb.from('app_settings').select('*'))
     ]);
-    DB.warehouses=res[0].map(mapWh);DB.prices=mapPrices(res[1]);DB.requests=res[2].map(mapReq);DB.payments=res[3].map(mapPay);DB.chats=mapMsgs(res[4]);
+    DB.warehouses=res[0].map(mapWh);DB.prices=mapPrices(res[1]);DB.requests=res[2].map(mapReq);DB.payments=res[3].map(mapPay);DB.chats=mapMsgs(res[4]);DB.pay=payList(res[6]);
   }else if(role==='wh'){
     var w=await q(sb.from('warehouses').select('*').eq('owner_id',me.id));
     DB.warehouses=w.map(mapWh);me.whId=w[0]?w[0].id:null;
@@ -728,8 +759,10 @@ async function loadAll(){
       q(sb.from('stores').select('*').order('created_at')),
       q(sb.from('warehouses').select('*')),
       q(sb.from('requests').select('*').order('created_at',{ascending:false})),
-      q(sb.from('payments').select('*').order('created_at',{ascending:false}))
+      q(sb.from('payments').select('*').order('created_at',{ascending:false})),
+      q(sb.from('app_settings').select('*'))
     ]);
+    DB.pay=payList(res3[4]);
     DB.stores=res3[0].map(mapStore);DB.warehouses=res3[1].map(mapWh);DB.requests=res3[2].map(mapReq);DB.payments=res3[3].map(mapPay);DB.chats={};DB.prices={};
   }
 }
@@ -737,7 +770,7 @@ function subscribe(){
   try{
     if(chan){sb.removeChannel(chan);chan=null}
     chan=sb.channel('zk-'+me.id);
-    ['requests','messages','payments','stores','warehouse_prices'].forEach(function(tb){chan.on('postgres_changes',{event:'*',schema:'public',table:tb},schedule)});
+    ['requests','messages','payments','stores','warehouse_prices','app_settings'].forEach(function(tb){chan.on('postgres_changes',{event:'*',schema:'public',table:tb},schedule)});
     chan.subscribe();
   }catch(e){}
 }
@@ -765,7 +798,7 @@ async function afterLogin(user){
 function resetSession(){
   try{if(chan&&sb)sb.removeChannel(chan)}catch(e){}
   chan=null;me=null;phase='auth';chatReq=null;walk={};
-  DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[]};
+  DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[],pay:[]};
 }
 async function boot(){
   phase='boot';r();
@@ -907,6 +940,27 @@ async function doChatSend(){
   (DB.chats[chatReq]=DB.chats[chatReq]||[]).push({id:row[0].id,from:me.role,text:row[0].body,ts:ms(row[0].created_at)});
   r();
 }
+async function saveMethods(arr){
+  await q(sb.from('app_settings').upsert({key:'payment_methods',value:arr},{onConflict:'key'}).select());
+  DB.pay=arr;r();toast(t('pm_saved'));
+}
+async function doPmAdd(){
+  var nm=($('#pm-name').value||'').trim().slice(0,40),num=($('#pm-num').value||'').trim().slice(0,40),hd=($('#pm-holder').value||'').trim().slice(0,60);
+  if(!nm||!num){toast(t('pm_need'));return}
+  await saveMethods(DB.pay.concat([{name:nm,number:num,holder:hd}]));
+}
+async function doPmDel(i){
+  var arr=DB.pay.slice();arr.splice(parseInt(i,10),1);await saveMethods(arr);
+}
+function copyText(txt){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t('pm_copied'))},function(){fallbackCopy(txt)});return}
+  }catch(e){}
+  fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast(t('pm_copied'))}catch(e){}
+}
 async function doAdmin(rpc,args,okMsg,c){
   var res=await sb.rpc(rpc,args);
   if(res.error)throw res.error;
@@ -945,6 +999,9 @@ function act(a,d,e){
     case 'block': run(function(){return doAdmin('admin_block_store',{s:d.id},t('blk_ok'),null)});break;
     case 'approve': run(function(){return doAdmin('admin_approve_payment',{p_id:d.id},t('appr_ok'),c)});break;
     case 'reject': run(function(){return doAdmin('admin_reject_payment',{p_id:d.id},t('rej_ok'),null)});break;
+    case 'pmadd': run(doPmAdd);break;
+    case 'pmdel': run(function(){return doPmDel(d.i)});break;
+    case 'copy': copyText(d.n);break;
     case 'mic': voice();break;
   }
 }
