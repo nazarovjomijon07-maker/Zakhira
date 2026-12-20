@@ -1,0 +1,96 @@
+name: Build Android app
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Signing secrets are optional. Without them only the test APK is built.
+      KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+      KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Capacitor and bundle the Supabase library locally
+        run: |
+          npm init -y > /dev/null
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @supabase/supabase-js@2.45.4
+          npm install --save-dev @capacitor/assets
+          mkdir -p www
+          cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
+          sed 's|https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js|supabase.js|' index.html > www/index.html
+          grep -q 'src="supabase.js"' www/index.html
+
+      - name: Capacitor config
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "tj.zakhira.app",
+            "appName": "Захира",
+            "webDir": "www",
+            "backgroundColor": "#0C0B09",
+            "server": { "androidScheme": "https" },
+            "plugins": {
+              "SystemBars": { "style": "DARK", "insetsHandling": "css" }
+            }
+          }
+          EOF
+
+      - name: Create the Android project
+        run: |
+          npx cap add android
+          N=${{ github.run_number }}
+          sed -i -E "s/(versionCode[ =]+)[0-9]+/\1${N}/; s/(versionName[ =]+)\"[^\"]*\"/\1\"1.0.${N}\"/" android/app/build.gradle
+          grep -n -E "versionCode|versionName" android/app/build.gradle
+
+      - name: App icon and splash
+        run: |
+          mkdir -p assets
+          cp icon.png assets/logo.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#0C0B09' --iconBackgroundColorDark '#0C0B09' --splashBackgroundColor '#0C0B09' --splashBackgroundColorDark '#0C0B09' || echo "icon step skipped"
+
+      - name: Sync web files into the app
+        run: npx cap sync android
+
+      - name: Build test APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zakhira-test-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Build signed release AAB for Google Play
+        if: env.KS_B64 != ''
+        run: |
+          echo "$KS_B64" | base64 -d > "$GITHUB_WORKSPACE/zakhira.jks"
+          cd android
+          ./gradlew bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/zakhira.jks" \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias="$KS_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+
+      - name: Upload release AAB
+        if: env.KS_B64 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: zakhira-play-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
