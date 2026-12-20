@@ -369,7 +369,7 @@ function dur(ms){var m=Math.max(1,Math.round(ms/MIN));return m<60?m+' '+t('min')
 /* ================= state ================= */
 var sb=null,me=null,phase='boot',fatalMsg='';
 var DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[],pay:[]};
-var authMode='in',authRole='owner',draft={},walk={};
+var authMode='in',authRole='owner',draft={},walk={},lastErr='';
 var tab='home',lastTab=null,openReq=null,chatReq=null,Q='',busy=false,chan=null,pendingRender=false,rt=null;
 
 function ms(x){return x?Date.parse(x):null}
@@ -479,7 +479,8 @@ function authView(){
   '<input id="au-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="'+t('a_email')+'" value="'+esc(draft.email||'')+'">'+
   '<input id="au-pass" class="gap" type="password" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="'+t('a_pass')+'" value="'+esc(draft.pass||'')+'">'+
   (up?'<input id="au-org" class="gap" placeholder="'+(authRole==='owner'?t('st_name'):t('wh_nm'))+'" autocomplete="off" value="'+esc(draft.org||'')+'"><input id="au-addr" class="gap" placeholder="'+t('st_addr')+'" autocomplete="off" value="'+esc(draft.addr||'')+'">':'')+
-  '<button class="btn full gap" data-a="auth">'+(up?t('a_signup'):t('a_signin'))+'</button></div>';
+  '<button class="btn full gap" data-a="auth">'+(up?t('a_signup'):t('a_signin'))+'</button>'+
+  (lastErr?'<div class="tag bad gap" style="display:block;white-space:normal;word-break:break-word;border-radius:14px;font-size:12px">'+esc(lastErr)+'</div>':'')+'</div>';
 }
 
 /* ================= chat ================= */
@@ -815,6 +816,20 @@ async function boot(){
     phase='fatal';fatalMsg=t('offline');r();
   }
 }
+function rawErr(e){return e?((e.name||'')+': '+(e.message||e.msg||String(e))):'?'}
+async function netCheck(){
+  try{
+    var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},8000):null;
+    var res=await fetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY},signal:ctl?ctl.signal:undefined});
+    if(tm)clearTimeout(tm);
+    return 'net: HTTP '+res.status;
+  }catch(e){return 'net: '+rawErr(e)}
+}
+async function showAuthErr(msg,e){
+  var net=await netCheck();
+  lastErr=msg+' ['+rawErr(e)+'] '+net;
+  r();toast(msg,6000);
+}
 function authErr(e){
   var m=(e&&e.message||'').toLowerCase();
   if(m.indexOf('invalid login')>=0)return t('a_bad');
@@ -832,7 +847,7 @@ function failMsg(e){
 }
 async function run(fn){
   if(busy)return;busy=true;
-  try{await fn()}catch(e){toast(failMsg(e))}
+  try{await fn()}catch(e){if(!me){await showAuthErr(failMsg(e),e)}else toast(failMsg(e))}
   finally{busy=false}
 }
 function center(e){try{var b=e.target.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}catch(x){return [0,0]}}
@@ -840,18 +855,18 @@ function center(e){try{var b=e.target.getBoundingClientRect();return [b.left+b.w
 /* ---- network actions ---- */
 async function doAuth(){
   var email=($('#au-email').value||'').trim(),pass=$('#au-pass').value||'';
-  draft.email=email;draft.pass=pass;
+  draft.email=email;draft.pass=pass;lastErr='';
   if(!email||!pass){toast(t('a_need'));return}
   if(authMode==='in'){
     var r1=await sb.auth.signInWithPassword({email:email,password:pass});
-    if(r1.error){toast(authErr(r1.error));return}
+    if(r1.error){await showAuthErr(authErr(r1.error),r1.error);return}
     draft={};await afterLogin(r1.data.user);
   }else{
     var org=($('#au-org').value||'').trim(),addr=($('#au-addr').value||'').trim();
     draft.org=org;draft.addr=addr;
     if(!org){toast(t('a_need_org'));return}
     var r2=await sb.auth.signUp({email:email,password:pass,options:{data:{role:authRole,org_name:org,address:addr}}});
-    if(r2.error){toast(authErr(r2.error));return}
+    if(r2.error){await showAuthErr(authErr(r2.error),r2.error);return}
     if(r2.data&&r2.data.user&&r2.data.user.identities&&r2.data.user.identities.length===0){toast(t('a_exists'));return}
     if(r2.data&&r2.data.session){draft={};await afterLogin(r2.data.user)}
     else{authMode='in';draft={email:email};toast(t('a_confirm'),7000);r()}
@@ -971,11 +986,11 @@ async function doAdmin(rpc,args,okMsg,c){
 function act(a,d,e){
   var c=center(e);
   switch(a){
-    case 'setlang': P.lang=d.l;saveP();r();break;
+    case 'setlang': P.lang=d.l;lastErr='';saveP();r();break;
     case 'lang': P.lang=LANGS[(li()+1)%3];saveP();r();break;
     case 'design': P.design=P.design==='v1'?'v2':'v1';saveP();r();toast(t(P.design==='v1'?'design_v1':'design_v2'));break;
     case 'retry': boot();break;
-    case 'amode': draft.email=($('#au-email')||{}).value||'';draft.pass=($('#au-pass')||{}).value||'';draft.org=($('#au-org')||{}).value||draft.org;draft.addr=($('#au-addr')||{}).value||draft.addr;authMode=d.m;r();break;
+    case 'amode': draft.email=($('#au-email')||{}).value||'';draft.pass=($('#au-pass')||{}).value||'';draft.org=($('#au-org')||{}).value||draft.org;draft.addr=($('#au-addr')||{}).value||draft.addr;authMode=d.m;lastErr='';r();break;
     case 'arole': draft.email=($('#au-email')||{}).value||'';draft.pass=($('#au-pass')||{}).value||'';draft.org=($('#au-org')||{}).value||'';draft.addr=($('#au-addr')||{}).value||'';authRole=d.r;r();break;
     case 'auth': run(doAuth);break;
     case 'logout': run(doLogout);break;
