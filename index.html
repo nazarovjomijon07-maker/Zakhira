@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C0B09">
+<title>Захира: фармоиши маҳсулот барои мағозаҳо аз склад</title>
+<meta name="description" content="Захира: барномаи мағозаҳо. Соҳиби мағоза маҳсулоти тамомшударо қайд мекунад, дархост ба склад мерасад, склад мол меорад. Нархнома, чат ва ҳисобот дар як ҷо. Ба тоҷикӣ, русӣ ва англисӣ.">
+<meta name="robots" content="index,follow">
+<meta name="application-name" content="Захира">
+<meta name="apple-mobile-web-app-title" content="Захира">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Захира">
+<meta property="og:title" content="Захира: фармоиши маҳсулот барои мағозаҳо аз склад">
+<meta property="og:description" content="Қайд кун, ки чӣ тамом шуд, ва склад онро меорад. Нархнома, чат ва ҳисобот дар як барнома.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE (classic design) ===== */
+:root{
+  --bg:#0C0B09; --bg2:#15130F; --ink:#F5F1E8; --mut:#A39B84; --gold:#D4AF37; --gold2:#F5E6A8; --gold3:#9C7A1C;
+  --line:rgba(212,175,55,.24); --ok:#7FD39A; --bad:#E5806F;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+body{min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,rgba(212,175,55,.12),transparent 60%),var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:.2px;line-height:1.2}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 16px calc(96px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));position:relative}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + var(--safe-area-inset-top,env(safe-area-inset-top,0px))) 0 10px}
+.brand{font-family:var(--serif);font-size:24px;background:linear-gradient(135deg,var(--gold3),var(--gold2) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.chip{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--gold2);background:rgba(212,175,55,.07);min-height:32px}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:24px;padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:14px;position:relative}
+.card.tight{padding:14px}
+.mut{color:var(--mut)} .gold{color:var(--gold2)} .sm{font-size:13px} .xs{font-size:12px}
+.row{display:flex;align-items:center;gap:10px} .sp{justify-content:space-between} .grow{flex:1;min-width:0}
+.gap{margin-top:12px}
+h2{font-size:26px;margin:6px 0 14px} h3{font-size:18px}
+.btn{position:relative;overflow:hidden;border-radius:16px;padding:13px 18px;font-weight:600;color:#1B1405;background:linear-gradient(135deg,var(--gold3),var(--gold2) 50%,var(--gold));box-shadow:0 8px 26px rgba(212,175,55,.22);transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s infinite;pointer-events:none}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.btn.ghost::after{display:none}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:12px}
+.btn[disabled]{opacity:.45}
+.sos{display:block;width:100%;padding:34px 18px;border-radius:30px;text-align:center;color:#1B1405;background:radial-gradient(120% 140% at 30% 0%,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 18px 60px rgba(212,175,55,.35);animation:glow 3.2s ease-in-out infinite;transition:transform .15s;position:relative}
+.sos:active{transform:scale(.97)}
+.sos b{display:block;font-family:var(--serif);font-size:30px;line-height:1.15}
+.sos span{display:block;margin-top:6px;font-size:14px;opacity:.78}
+@keyframes glow{50%{box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 18px 90px rgba(245,230,168,.55)}}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:0 12px calc(10px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));pointer-events:none}
+nav.tabs .in{pointer-events:auto;display:flex;gap:4px;width:100%;max-width:496px;padding:6px;border-radius:24px;background:rgba(21,19,15,.88);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav.tabs button{flex:1;padding:9px 2px;border-radius:18px;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .2s,color .2s;min-width:0;position:relative}
+nav.tabs button i{font-style:normal;font-size:18px;line-height:1}
+nav.tabs button.on{color:#1B1405;background:linear-gradient(135deg,var(--gold3),var(--gold2));font-weight:600}
+.dot{position:absolute;top:4px;right:calc(50% - 20px);min-width:16px;height:16px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;font-weight:600}
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(212,175,55,.1);transition:background .2s}
+.item:last-child{border-bottom:none}
+.tick{width:28px;height:28px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;transition:all .2s;color:transparent}
+.out .tick{background:linear-gradient(135deg,var(--gold3),var(--gold2));border-color:transparent;color:#1B1405;transform:scale(1.08)}
+.out .nm{color:var(--gold2)}
+.step{display:none;align-items:center;gap:8px}
+.out .step{display:flex}
+.step button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);color:var(--gold2);font-size:18px;line-height:1}
+.step b{min-width:22px;text-align:center}
+input,select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;color:var(--ink)}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+select option{background:#15130F}
+.tl{display:flex;margin:14px 0 4px}
+.tl div{flex:1;text-align:center;position:relative;font-size:11px;color:var(--mut)}
+.tl div::before{content:"";display:block;width:14px;height:14px;margin:0 auto 6px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);position:relative;z-index:1}
+.tl div::after{content:"";position:absolute;top:6px;left:-50%;width:100%;height:1.5px;background:var(--line)}
+.tl div:first-child::after{display:none}
+.tl div.d{color:var(--gold2)} .tl div.d::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px rgba(212,175,55,.6)} .tl div.d::after{background:var(--gold)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.tag.ok{color:var(--ok);border-color:rgba(127,211,154,.4)} .tag.bad{color:var(--bad);border-color:rgba(229,128,111,.4)}
+.big{font-family:var(--serif);font-size:34px;line-height:1.1;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .card{margin:0}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:11px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--gold2),var(--gold3));min-height:3px;transform-origin:bottom;animation:grow .7s ease-out}
+@keyframes grow{from{transform:scaleY(0)}}
+.hbar{height:8px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:5px}
+.hbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold3),var(--gold2));animation:wid .8s ease-out}
+@keyframes wid{from{width:0!important}}
+.sticky{position:sticky;bottom:92px;z-index:10;margin-top:10px}
+.enter{animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;background:#1d1a13;border:1px solid var(--gold);color:var(--gold2);padding:11px 18px;border-radius:14px;z-index:70;transition:all .3s;max-width:90%;text-align:center;font-size:14px;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.spark{position:fixed;width:8px;height:8px;border-radius:2px;background:var(--gold);z-index:60;pointer-events:none}
+.hero{text-align:center;padding:6vh 0 22px}
+.logo{width:84px;height:84px;margin:0 auto 18px;border-radius:26px;display:grid;place-items:center;font-family:var(--serif);font-size:46px;font-weight:700;color:#1B1405;background:radial-gradient(120% 140% at 30% 0%,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 14px 50px rgba(212,175,55,.4);animation:pop .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.hero h1{font-size:40px;background:linear-gradient(135deg,var(--gold3),var(--gold2) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin-top:8px;max-width:30ch;margin-inline:auto}
+.role{width:100%;text-align:left;display:flex;align-items:center;gap:14px;transition:transform .15s,border-color .2s;color:var(--ink)}
+.role:active{transform:scale(.98)} .role:hover{border-color:var(--gold)}
+.role .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:rgba(212,175,55,.1);border:1px solid var(--line);flex:none}
+.sum{display:flex;gap:10px;margin-bottom:14px}
+.sum .card{flex:1;margin:0;text-align:center;padding:14px 8px}
+.sum .big{font-size:30px}
+.empty{text-align:center;padding:34px 10px;color:var(--mut)}
+.empty .ic{font-size:38px;margin-bottom:8px;color:var(--gold)}
+hr{border:none;border-top:1px solid rgba(212,175,55,.12);margin:12px 0}
+.langs{display:flex;gap:8px;justify-content:center;padding-top:calc(14px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)))}
+.chip.on{background:linear-gradient(135deg,var(--gold3),var(--gold2));color:#1B1405;font-weight:600}
+/* chat */
+.msgs{display:flex;flex-direction:column;gap:8px;padding-bottom:84px;min-height:50vh}
+.msg{max-width:80%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.4;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--gold3),var(--gold2));color:#1B1405;border-bottom-right-radius:6px}
+.msg.he{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg small{display:block;opacity:.6;font-size:10px;margin-top:2px}
+.chatbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:center;padding:10px 12px calc(10px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));background:linear-gradient(180deg,transparent,var(--bg) 40%)}
+.chatbar .in{display:flex;gap:8px;width:100%;max-width:496px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px}
+button:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== DESIGN v2 layer (remove class "v2" from body = classic design) ===== */
+body.v2::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 30% at 20% 15%,rgba(212,175,55,.16),transparent 70%),radial-gradient(35% 30% at 85% 70%,rgba(245,230,168,.10),transparent 70%),radial-gradient(30% 25% at 10% 90%,rgba(156,122,28,.14),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+body.v2 .brand{background-size:220% 100%;animation:brandshine 6s linear infinite}
+@keyframes brandshine{to{background-position:-220% 0}}
+body.v2 .card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.55}
+body.v2 .card{box-shadow:0 14px 40px rgba(0,0,0,.35)}
+body.v2 .enter{animation:none}
+body.v2 .enter>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+body.v2 .enter>*:nth-child(2){animation-delay:.05s} body.v2 .enter>*:nth-child(3){animation-delay:.1s}
+body.v2 .enter>*:nth-child(4){animation-delay:.15s} body.v2 .enter>*:nth-child(5){animation-delay:.2s}
+body.v2 .enter>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+body.v2 .sos::before,body.v2 .sos::after{content:"";position:absolute;inset:0;border-radius:30px;border:2px solid var(--gold2);opacity:0;animation:ring 3.2s ease-out infinite;pointer-events:none}
+body.v2 .sos::after{animation-delay:1.6s}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.28)}}
+body.v2 nav.tabs button.on i{animation:bounce .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{from{transform:translateY(5px) scale(.8)}}
+body.v2 .btn:active{box-shadow:0 0 0 6px rgba(212,175,55,.18)}
+body.v2 .item:active{background:rgba(212,175,55,.06)}
+body.v2 .out .tick{animation:tickpop .35s cubic-bezier(.3,1.7,.5,1)}
+@keyframes tickpop{from{transform:scale(.6)}}
+body.v2 .msg{animation:rise .3s ease-out both}
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .6s .1s,visibility .6s .1s}
+.splash.hide{opacity:0;visibility:hidden}
+.splash .logo{margin:0 auto 14px;animation:pop 1s cubic-bezier(.2,1.4,.4,1)}
+.splash div.t{font-family:var(--serif);font-size:34px;text-align:center;background:linear-gradient(135deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body class="v2">
+<div class="app" id="app"><noscript>Захира: барномаи мағозаҳо ва складҳо. Барои истифода JavaScript-ро фаъол кунед.</noscript></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+var SB_URL='https://rjmawozoetqgrytuumlz.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqbWF3b3pvZXRxZ3J5dHV1bWx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NjI1NTcsImV4cCI6MjExMzIzODU1N30.sai_nBSw_AsUTY8KC7nEIZZ1V2-C4s3nMNSAEnZj3tI';
+var DAY=86400000,HOUR=3600000,MIN=60000,FEE=20,PREF='zakhira_prefs';
+var LANGS=['tg','ru','en'];
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+var D={
+tagline:['Чизе ки тамом шуд, дар як лаҳза ба склад мерасад.','Что закончилось — мгновенно уходит на склад.','Whatever runs out reaches the warehouse in a moment.'],
+r_owner:['Ман соҳиби мағоза','Я владелец магазина','I own a store'],
+r_owner_d:['Маҳсулоти тамомшударо қайд кун ва ба склад фирист','Отмечай закончившееся и отправляй на склад','Mark what ran out and send it to the warehouse'],
+r_wh:['Ман корманди склад','Я сотрудник склада','I work at a warehouse'],
+r_wh_d:['Навбати дархостҳоро бин, бор бибар, пул гир','Смотри очередь заявок, вези товар, получай деньги','See the request queue, deliver, get paid'],
+r_admin:['Админ','Админ','Admin'],
+r_admin_d:['Даромад, мағозаҳо ва пардохтҳо','Доход, магазины и платежи','Revenue, stores and payments'],
+demo:['Версияи намоишӣ: маълумот дар худи телефон нигоҳ дошта мешавад.','Демо-версия: данные хранятся на самом телефоне.','Demo version: data is stored on this phone.'],
+who_owner:['Соҳиби мағоза','Владелец','Store owner'],
+who_wh:['Склад','Склад','Warehouse'],
+wh_name:['Склад','Склад','Warehouse'],
+pick_t:['Мағозаи худро интихоб кун','Выбери свой магазин','Choose your store'],
+pick_new:['Мағозаи нав','Новый магазин','New store'],
+pick_new_d:['7 рӯзи аввал ройгон','Первые 7 дней бесплатно','First 7 days free'],
+st_name:['Номи мағоза','Название магазина','Store name'],
+st_addr:['Суроға','Адрес','Address'],
+st_create:['Сохтани мағоза','Создать магазин','Create store'],
+st_need:['Номи мағозаро нависед','Введите название магазина','Enter the store name'],
+t_home:['Хона','Главная','Home'], t_walk:['Давр','Обход','Walk'], t_reqs:['Дархост','Заявки','Orders'], t_rep:['Ҳисобот','Отчёт','Stats'], t_sub:['Обуна','Подписка','Plan'],
+t_queue:['Навбат','Очередь','Queue'], t_mine:['Борҳо','Мои','Mine'], t_earn:['Даромад','Доход','Income'],
+t_dash:['Ҳисобот','Отчёт','Stats'], t_stores:['Мағозаҳо','Магазины','Stores'], t_pays:['Пардохт','Платежи','Payments'],
+sos_t:['Маҳсулот тамом шуд!','Товар закончился!','Out of stock!'],
+sos_d:['Мағозаро давр зан ва камбудиро қайд кун','Обойди магазин и отметь, чего не хватает','Walk the shop and mark what is missing'],
+sub_h:['Обуна','Подписка','Subscription'],
+days_left:['{0} рӯз монд','Осталось {0} дн.','{0} days left'],
+sub_end:['Анҷом ёфт','Закончилась','Expired'],
+active:['фаъол','активна','active'], inactive:['ғайрифаъол','неактивна','inactive'],
+sub_lock:['Бе обуна дархост фиристодан мумкин нест. Таърихча боқӣ мемонад.','Без подписки нельзя отправлять заявки. История сохраняется.','You cannot send orders without a plan. History stays available.'],
+sub_extend:['Обунаро дароз кардан','Продлить подписку','Renew plan'],
+open_n:['Дар роҳи расидан','В пути к вам','On the way'],
+week_n:['Расидаҳо дар як ҳафта','Доставлено за неделю','Delivered this week'],
+repeat_t:['Дархости охиринро такрор кун','Повторить последний заказ','Repeat last order'],
+repeat_s:['Такрор','Повторить','Repeat'],
+repeat_d:['{0} навъ аз ҳамон дафъа','{0} позиций как в прошлый раз','{0} items, same as last time'],
+walk_h:['Мағозаро давр зан','Обойди магазин','Walk the store'],
+walk_d:['Ба маҳсулот зер кун, агар тамом шуда бошад. Миқдорро бо + ва − тағйир деҳ.','Нажми на товар, если он закончился. Количество меняй кнопками + и −.','Tap a product if it ran out. Change the amount with + and −.'],
+search:['Ҷустуҷӯ…','Поиск…','Search…'],
+nothing:['Чизе ёфт нашуд','Ничего не найдено','Nothing found'],
+np_h:['Маҳсулоти нав','Новый товар','New product'],
+np_name:['Ном, масалан: Печенье','Название, например: Печенье','Name, e.g. Cookies'],
+np_price:['Нарх (сомонӣ)','Цена (сомони)','Price (TJS)'],
+add:['Илова кардан','Добавить','Add'],
+need_name:['Номи маҳсулотро нависед','Введите название товара','Enter the product name'],
+added:['Илова шуд ва ҳамчун тамомшуда қайд гашт','Добавлено и отмечено как закончившееся','Added and marked as out of stock'],
+send_b:['Фиристодан ба склад ({0})','Отправить на склад ({0})','Send to warehouse ({0})'],
+sent:['Дархост ба склад фиристода шуд','Заявка отправлена на склад','Order sent to the warehouse'],
+no_sub:['Обуна тамом шудааст. Аввал онро дароз кунед.','Подписка закончилась. Сначала продлите её.','Your plan has expired. Renew it first.'],
+orders_h:['Дархостҳо','Заявки','Orders'],
+empty_o:['Ҳоло дархост нест.<br>Мағозаро давр зан ва аввалинро фирист.','Заявок пока нет.<br>Обойди магазин и отправь первую.','No orders yet.<br>Walk the store and send the first one.'],
+kinds:['{0} навъ, {1} адад','{0} поз., {1} шт.','{0} items, {1} pcs'],
+paid_b:['Мол расид, пулро додам','Товар получен, оплатил','Received, I paid'],
+paid_ok:['Ташаккур! Пардохт сабт шуд','Спасибо! Оплата записана','Thank you! Payment recorded'],
+cancel_b:['Бекор кардан','Отменить','Cancel order'],
+cancelled:['Дархост бекор шуд','Заявка отменена','Order cancelled'],
+repeated:['Рӯйхат омода шуд, санҷед ва фиристед','Список готов, проверьте и отправьте','List ready, check it and send'],
+s1:['Фиристода шуд','Отправлена','Sent'], s2:['Қабул шуд','Принята','Accepted'], s3:['Дар роҳ','В пути','On the way'], s4:['Расонида шуд','Доставлена','Delivered'], s5:['Пул дода шуд','Оплачена','Paid'],
+chat:['Чат','Чат','Chat'],
+chat_ph:['Паём нависед…','Напишите сообщение…','Write a message…'],
+chat_empty:['Ҳоло паём нест. Аввалин шав!','Сообщений пока нет. Напиши первым!','No messages yet. Say hello!'],
+back:['← Бозгашт','← Назад','← Back'],
+rep_h:['Ҳисобот','Отчёт','Report'],
+rep_spent:['Харҷ дар 30 рӯз','Расходы за 30 дней','Spent in 30 days'],
+rep_cnt:['Дархостҳои пардохтшуда','Оплаченных заявок','Paid orders'],
+rep_avg:['Вақти миёнаи расонидан','Среднее время доставки','Average delivery time'],
+rep_7:['Харҷ дар 7 рӯз','Расходы за 7 дней','Spending, 7 days'],
+rep_top:['Бештар аз ҳама тамом мешавад','Чаще всего заканчивается','Runs out most often'],
+rep_none:['Ҳисобот пас аз аввалин пардохт пайдо мешавад.','Отчёт появится после первой оплаты.','The report appears after your first payment.'],
+price_m:['Нархи як моҳ','Цена за месяц','Price per month'],
+sub_p:['Ҳамаи функсияҳо кушода: дархостҳои беохир, таърихча, ҳисобот. 7 рӯзи аввал ройгон.','Все функции открыты: безлимитные заявки, история, отчёты. Первые 7 дней бесплатно.','All features open: unlimited orders, history, reports. First 7 days free.'],
+pay_h:['Пардохт','Оплата','Payment'],
+pay_p:['Ба ҳисоби Захира {0} сомонӣ гузарон (DC Wallet, Алиф ё Корти Миллӣ) ва рамзи гузаронишро дар поён нависед. Админ дар муддати кӯтоҳ тасдиқ мекунад.','Переведи {0} сомони на счёт Захира (DC Wallet, Алиф или Корти Миллӣ) и впиши код перевода ниже. Админ скоро подтвердит.','Send {0} TJS to the Zakhira account (DC Wallet, Alif or Korti Milli) and enter the transfer code below. The admin confirms shortly.'],
+pay_code:['Рамзи гузаронидан','Код перевода','Transfer code'],
+pay_send:['Фиристодани рамз','Отправить код','Send code'],
+pay_wait:['Интизори тасдиқ','Ожидает подтверждения','Waiting for approval'],
+pay_need:['Рамзи гузаронидани пулро нависед','Введите код перевода','Enter the transfer code'],
+pay_sent:['Фиристода шуд, админ тасдиқ мекунад','Отправлено, админ подтвердит','Sent, the admin will confirm'],
+pay_hist:['Таърихи пардохт','История платежей','Payment history'],
+pay_ok:['тасдиқ шуд','подтверждён','approved'], pay_pend:['интизор','ожидает','pending'],
+queue_h:['Навбат','Очередь','Queue'],
+q_stores:['Мағозаҳо','Магазины','Stores'], q_items:['Маҳсулот','Товаров','Items'],
+q_empty:['Ҳоло дархост нест.<br>Вақте мағоза фиристад, дар ин ҷо пайдо мешавад.','Пока заявок нет.<br>Когда магазин отправит, она появится здесь.','No orders yet.<br>They appear here when a store sends one.'],
+first:['Аввал оғоз кун','Начни с этой','Start here'],
+waiting:['интизор','ждёт','waiting'],
+accept:['Қабул кардан','Принять','Accept'],
+taken:['Ин дархостро каси дигар қабул кард','Эту заявку уже принял другой','Someone else took this order'],
+acc_ok:['Қабул шуд, бор кун','Принято, грузи товар','Accepted, load the goods'],
+mine_h:['Борҳои ман','Мои заявки','My deliveries'],
+mine_e:['Борҳои қабулшуда дар ин ҷо.<br>Аз навбат якеро қабул кун.','Принятые заявки будут здесь.<br>Прими одну из очереди.','Accepted orders show up here.<br>Take one from the queue.'],
+go_b:['Бор шуд, роҳ афтод','Загружено, выехал','Loaded, on my way'],
+done_b:['Расонида шуд','Доставлено','Delivered'],
+wait_pay:['Интизори пардохти мағоза','Ждём оплату от магазина','Waiting for the store to pay'],
+safe:['Роҳ бехатар','Счастливого пути','Safe trip'],
+got_pay:['Расонида шуд. Пулро аз мағоза гир','Доставлено. Возьми деньги у магазина','Delivered. Collect the money from the store'],
+earn_h:['Даромад','Доход','Income'],
+earn_got:['Пули гирифташуда','Получено денег','Money received'],
+earn_wait:['Интизори пардохт: {0}','Ожидает оплаты: {0}','Waiting for payment: {0}'],
+earn_w:['Ҳафтаи охир','Последняя неделя','Last 7 days'],
+earn_n:['Борҳои расонидашуда','Доставлено заказов','Deliveries completed'],
+adm_h:['Панели админ','Панель админа','Admin panel'],
+adm_rev:['Даромади моҳона','Доход в месяц','Monthly revenue'],
+adm_rev_d:['{0} мағозаи фаъол × {1} сомонӣ','{0} активных магазинов × {1} сомони','{0} active stores × {1} TJS'],
+adm_st:['Мағозаҳо','Магазины','Stores'], adm_exp:['Обунааш тамом','Подписка истекла','Expired plans'],
+adm_rq:['Дархостҳо','Заявки','Orders'], adm_vol:['Гардиши мол','Оборот','Turnover'],
+adm_top:['Мағозаҳои фаъолтарин','Самые активные магазины','Most active stores'],
+ext:['+30 рӯз','+30 дней','+30 days'], block:['Бастан','Закрыть','Block'],
+ext_ok:['Обуна 30 рӯз дароз шуд','Подписка продлена на 30 дней','Plan extended by 30 days'],
+blk_ok:['Обуна баста шуд','Подписка закрыта','Plan blocked'],
+days_s:['{0} рӯз','{0} дн.','{0} d'], over:['тамом','конец','over'],
+pays_h:['Пардохтҳо','Платежи','Payments'],
+pays_e:['Пардохти интизор нест.','Нет ожидающих платежей.','No pending payments.'],
+code_l:['Рамз: {0}','Код: {0}','Code: {0}'],
+approve:['Тасдиқ','Принять','Approve'], reject:['Рад','Отклонить','Reject'],
+appr_ok:['Тасдиқ шуд, +30 рӯз','Подтверждено, +30 дней','Approved, +30 days'], rej_ok:['Рад шуд','Отклонено','Rejected'],
+t_prices:['Нархнома','Прайс','Prices'],
+pr_h:['Нархномаи склад','Прайс-лист склада','Warehouse price list'],
+pr_d:['Нархро ту мегузорӣ. Мағозадор онро мебинад, аммо тағйир дода наметавонад.','Цены задаёшь ты. Владелец магазина их видит, но не меняет.','You set the prices. Store owners see them but cannot change them.'],
+pr_ph:['Нарх','Цена','Price'],
+pr_saved:['Нарх нигоҳ дошта шуд','Цена сохранена','Price saved'],
+pr_bad:['Нархи дуруст нависед','Введите корректную цену','Enter a valid price'],
+no_price:['нарх нест','цены нет','no price'],
+pr_need:['Аввал барои ҳамаи маҳсулот нарх гузор','Сначала задай цену для всех товаров','Set a price for every item first'],
+pr_warn:['Нарх нест: {0}','Нет цены: {0}','No price: {0}'],
+owner_pr:['Нархро склад мегузорад.','Цены задаёт склад.','Prices are set by the warehouse.'],
+cur:['сомонӣ','сомони','TJS'], min:['дақ','мин','min'], hr:['соат','ч','h'],
+design_v2:['Дизайни нав фаъол шуд','Новый дизайн включён','New design on'],
+design_v1:['Дизайни пештара баргашт','Прежний дизайн возвращён','Classic design restored'],
+mic_listen:['Гӯш мекунам: номи маҳсулотро бигӯед','Слушаю: назовите товар','Listening: say the product name'],
+mic_no:['Муҳаррики шумо овозро дастгирӣ намекунад','Ваш браузер не поддерживает голос','Your browser does not support voice'],
+mic_hit:['{0} маҳсулот қайд шуд','Отмечено товаров: {0}','{0} products marked'],
+mic_miss:['Маҳсулот пайдо нашуд, дастӣ интихоб кунед','Товар не найден, выберите вручную','Product not found, pick it manually'],
+mic_err:['Овоз шунида нашуд','Голос не распознан','Could not hear you'],
+logout:['Баромад','Выйти','Log out'], tdesign:['Дизайн','Дизайн','Design'],
+cat_food:['Хӯрок','Продукты','Food'], cat_drink:['Нӯшокӣ','Напитки','Drinks'], cat_home:['Рӯзгор','Хозтовары','Household'], cat_new:['Нав','Новое','New'],
+u_pcs:['дона','шт.','pcs'], u_kg:['кг','кг','kg'], u_l:['л','л','L'], u_pack:['баста','пачка','pack'], u_box:['қуттӣ','коробка','box']
+};
+/* ---- extra translations (cloud version) ---- */
+D.a_signin=['Ворид шудан','Войти','Sign in'];
+D.a_signup=['Сабти ном','Регистрация','Sign up'];
+D.a_email=['Email','Email','Email'];
+D.a_pass=['Парол (камаш 6 аломат)','Пароль (минимум 6 символов)','Password (min 6 characters)'];
+D.a_who=['Ман кистам?','Кто я?','I am a…'];
+D.a_r_owner=['Соҳиби мағоза','Владелец магазина','Store owner'];
+D.a_r_wh=['Склад','Склад','Warehouse'];
+D.wh_nm=['Номи склад','Название склада','Warehouse name'];
+D.a_need=['Email ва паролро пур кунед','Заполните email и пароль','Enter email and password'];
+D.a_need_org=['Номро нависед','Введите название','Enter a name'];
+D.a_bad=['Email ё парол нодуруст аст','Неверный email или пароль','Wrong email or password'];
+D.a_exists=['Ин email аллакай сабт шудааст','Этот email уже зарегистрирован','This email is already registered'];
+D.a_short=['Парол хеле кӯтоҳ аст','Пароль слишком короткий','Password is too short'];
+D.a_confirm=['Ба email-и шумо нома фиристода шуд. Онро тасдиқ кунед ва баъд ворид шавед.','Письмо отправлено на ваш email. Подтвердите его и войдите.','We sent a message to your email. Confirm it, then sign in.'];
+D.offline=['Пайвастшавӣ ба сервер нашуд. Интернетро санҷед.','Нет связи с сервером. Проверьте интернет.','Cannot reach the server. Check your internet.'];
+D.loading=['Боргирӣ…','Загрузка…','Loading…'];
+D.retry=['Аз нав кӯшиш кардан','Повторить','Try again'];
+D.err=['Хатогӣ: {0}','Ошибка: {0}','Error: {0}'];
+D.wh_pick=['Склад','Склад','Warehouse'];
+D.no_wh=['Ҳоло склад сабт нашудааст. Склад бояд аввал сабти ном кунад.','Складов пока нет. Склад должен сначала зарегистрироваться.','No warehouses yet. A warehouse must sign up first.'];
+D.wh_note=['Нарх аз нархномаи склади интихобшуда.','Цены из прайса выбранного склада.','Prices come from the selected warehouse.'];
+D.pay_rej=['рад шуд','отклонён','rejected'];
+D.pick_wh_first=['Аввал склад интихоб кунед','Сначала выберите склад','Choose a warehouse first'];
+
+var P={lang:'tg',design:'v2',read:{},wh:{}};
+try{var sp=JSON.parse(localStorage.getItem(PREF)||'null');if(sp)for(var k0 in sp)P[k0]=sp[k0]}catch(e){}
+if(!P.read)P.read={};if(!P.wh)P.wh={};
+function saveP(){try{localStorage.setItem(PREF,JSON.stringify(P))}catch(e){}}
+function LK(){return P.lang}
+function li(){var i=LANGS.indexOf(P.lang);return i<0?0:i}
+function t(k){var v=D[k],s=v?v[li()]:k;for(var i=1;i<arguments.length;i++)s=s.replace('{'+(i-1)+'}',arguments[i]);return s}
+function N(o){if(o==null)return '';return typeof o==='string'?o:(o[P.lang]||o.tg||o.ru||o.en||'')}
+var TGOK=false;try{TGOK=Intl.DateTimeFormat.supportedLocalesOf(['tg']).length>0}catch(e){}
+function locale(){return P.lang==='en'?'en-GB':(P.lang==='tg'&&TGOK?'tg':'ru-RU')}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString(locale())}
+function money(n){return fmt(n)+' '+t('cur')}
+function dateS(ts){return new Date(ts).toLocaleDateString(locale())}
+function dur(ms){var m=Math.max(1,Math.round(ms/MIN));return m<60?m+' '+t('min'):Math.floor(m/60)+' '+t('hr')+' '+(m%60)+' '+t('min')}
+
+/* ================= state ================= */
+var sb=null,me=null,phase='boot',fatalMsg='';
+var DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[]};
+var authMode='in',authRole='owner',draft={},walk={};
+var tab='home',lastTab=null,openReq=null,chatReq=null,Q='',busy=false,chan=null,pendingRender=false,rt=null;
+
+function ms(x){return x?Date.parse(x):null}
+function mapStore(x){return {id:x.id,name:x.name,addr:x.address,subEnd:ms(x.sub_end)}}
+function mapWh(x){return {id:x.id,name:x.name,addr:x.address}}
+function mapReq(x){return {id:x.id,storeId:x.store_id,wh:x.warehouse_id,created:ms(x.created_at),status:x.status,items:x.items||[],accTs:ms(x.acc_ts),onTs:ms(x.on_ts),delTs:ms(x.del_ts),paidTs:ms(x.paid_ts)}}
+function mapPay(x){return {id:x.id,storeId:x.store_id,code:x.code,status:x.status,ts:ms(x.created_at)}}
+function store(id){return DB.stores.filter(function(s){return s.id===id})[0]||{id:id,name:'—',addr:'',subEnd:0}}
+function myStore(){return DB.stores.filter(function(s){return s.id===me.storeId})[0]}
+function active(st){return st.subEnd>Date.now()}
+function nkey(n){return typeof n==='string'?n:(n.tg||n.ru||n.en||'')}
+function reqTotal(r){return r.items.reduce(function(a,i){return a+i.qty*(i.price||0)},0)}
+function reqQty(r){return r.items.reduce(function(a,i){return a+Number(i.qty)},0)}
+function R(id){return DB.requests.filter(function(x){return x.id===id})[0]}
+function selWh(){var id=P.wh[me.id];if(id&&DB.warehouses.some(function(w){return w.id===id}))return id;return DB.warehouses[0]?DB.warehouses[0].id:null}
+function priceOf(p){var m=DB.prices[selWh()]||{};return m[nkey(p.name)]||0}
+function ws(p){return walk[p.id]||(walk[p.id]={out:false,qty:1})}
+var STATUS=['new','accepted','onway','delivered','paid'];
+function timeline(r){var idx=STATUS.indexOf(r.status);return '<div class="tl">'+[1,2,3,4,5].map(function(n,i){return '<div class="'+(i<=idx?'d':'')+'">'+t('s'+n)+'</div>'}).join('')+'</div>'}
+function itemsText(r){return r.items.map(function(i){return esc(N(i.name))+' '+i.qty+' '+t('u_'+i.unit)}).join(', ')}
+
+function defaultList(){
+  var d=function(tg,ru,en,cat,unit){return {name:{tg:tg,ru:ru,en:en},cat:cat,unit:unit}};
+  return [d('Шакар','Сахар','Sugar','food','kg'),d('Равғани рӯян','Подсолнечное масло','Sunflower oil','food','l'),d('Орд','Мука','Flour','food','kg'),
+    d('Биринҷ','Рис','Rice','food','kg'),d('Макарон','Макароны','Pasta','food','pack'),d('Намак','Соль','Salt','food','pack'),d('Тухм','Яйца','Eggs','food','pcs'),
+    d('Чой','Чай','Tea','drink','box'),d('Об 1.5 л','Вода 1.5 л','Water 1.5 L','drink','pcs'),d('Шир','Молоко','Milk','drink','l'),
+    d('Собун','Мыло','Soap','home','pcs'),d('Хамири дандон','Зубная паста','Toothpaste','home','pcs')];
+}
+function catalog(){
+  var m={},order=[];
+  function add(name,unit){var k=nkey(name);if(k&&!m[k]){m[k]={k:k,name:name,unit:unit||'pcs'};order.push(k)}}
+  defaultList().forEach(function(d){add(d.name,d.unit)});
+  DB.requests.forEach(function(r){r.items.forEach(function(i){add(i.name,i.unit)})});
+  var mine=DB.prices[me.whId]||{};Object.keys(mine).forEach(function(k){add(k,'pcs')});
+  return order.map(function(k){return m[k]});
+}
+function myPrices(){return DB.prices[me.whId]||{}}
+function missingPrices(){var pr=myPrices();return catalog().filter(function(c){return !(pr[c.k]>0)})}
+
+/* ================= ui helpers ================= */
+var toastT;
+function toast(m,ms2){var e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show')},ms2||2400)}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
+function burst(x,y){
+  buzz();
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(var i=0;i<28;i++){
+    var p=document.createElement('div');p.className='spark';
+    p.style.left=x+'px';p.style.top=y+'px';p.style.background=['#D4AF37','#F5E6A8','#9C7A1C'][i%3];
+    document.body.appendChild(p);
+    var a=Math.random()*Math.PI*2,d=60+Math.random()*130;
+    p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+60)+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=(function(el){return function(){el.remove()}})(p);
+  }
+}
+function countUp(){
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var to=parseFloat(el.dataset.count),suf=el.dataset.suf||'',t0=performance.now();
+    (function f(ts){var k=Math.min(1,(ts-t0)/800),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(locale())+suf;if(k<1)requestAnimationFrame(f)})(t0);
+  });
+}
+function barsHtml(arr){
+  var mx=Math.max.apply(null,arr.map(function(x){return x.v}).concat([1]));
+  return '<div class="bars">'+arr.map(function(x){return '<div><i style="height:'+Math.max(3,Math.round(x.v/mx*78))+'px"></i>'+esc(x.n)+'</div>'}).join('')+'</div>';
+}
+function last7(list,tsKey){
+  var out=[];
+  for(var d=6;d>=0;d--){
+    var from=new Date();from.setHours(0,0,0,0);from=from.getTime()-d*DAY;
+    var sum=list.filter(function(r){return r[tsKey]>=from&&r[tsKey]<from+DAY}).reduce(function(a,r){return a+reqTotal(r)},0);
+    out.push({n:new Date(from).toLocaleDateString(locale(),{weekday:'short'}),v:sum});
+  }
+  return out;
+}
+function badge(n){return n>0?'<span class="dot">'+n+'</span>':''}
+function nav(items){
+  return '<nav class="tabs"><div class="in">'+items.map(function(i){return '<button data-a="tab" data-t="'+i[0]+'" class="'+(tab===i[0]?'on':'')+'"><i>'+i[2]+'</i>'+i[1]+(i[3]?badge(i[3]):'')+'</button>'}).join('')+'</div></nav>';
+}
+function header(){
+  return '<header class="top"><div class="brand">Захира</div><div class="row">'+
+  '<button class="chip" data-a="lang" aria-label="Language">'+P.lang.toUpperCase()+'</button>'+
+  '<button class="chip" data-a="design" aria-label="'+t('tdesign')+'">✦</button>'+
+  '<button class="chip" data-a="logout" aria-label="'+t('logout')+'">⇄</button></div></header>';
+}
+function unreadFor(reqId,role){
+  var msgs=DB.chats[reqId]||[],rd=P.read[reqId+'|'+role]||0;
+  return msgs.filter(function(m){return m.from!==role&&m.ts>rd}).length;
+}
+function unreadTotal(role,reqs){return reqs.reduce(function(a,r){return a+unreadFor(r.id,role)},0)}
+
+/* ================= auth views ================= */
+function langChips(){return '<div class="langs">'+LANGS.map(function(l){return '<button class="chip '+(P.lang===l?'on':'')+'" data-a="setlang" data-l="'+l+'">'+l.toUpperCase()+'</button>'}).join('')+'</div>'}
+function bootView(){return langChips()+'<div class="hero"><div class="logo">З</div><h1>Захира</h1><p>'+t('loading')+'</p></div>'}
+function fatalView(){return langChips()+'<div class="hero"><div class="logo">З</div><h1>Захира</h1><p>'+esc(fatalMsg||t('offline'))+'</p></div><button class="btn full" data-a="retry">'+t('retry')+'</button>'}
+function authView(){
+  var up=authMode==='up';
+  return langChips()+'<div class="hero"><div class="logo">З</div><h1>Захира</h1><p>'+t('tagline')+'</p></div>'+
+  '<div class="card"><div class="row" style="margin-bottom:12px"><button class="chip grow '+(!up?'on':'')+'" data-a="amode" data-m="in">'+t('a_signin')+'</button><button class="chip grow '+(up?'on':'')+'" data-a="amode" data-m="up">'+t('a_signup')+'</button></div>'+
+  (up?'<div class="mut sm" style="margin-bottom:8px">'+t('a_who')+'</div><div class="row" style="margin-bottom:12px"><button class="chip grow '+(authRole==='owner'?'on':'')+'" data-a="arole" data-r="owner">🏬 '+t('a_r_owner')+'</button><button class="chip grow '+(authRole==='wh'?'on':'')+'" data-a="arole" data-r="wh">📦 '+t('a_r_wh')+'</button></div>':'')+
+  '<input id="au-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="'+t('a_email')+'" value="'+esc(draft.email||'')+'">'+
+  '<input id="au-pass" class="gap" type="password" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="'+t('a_pass')+'" value="'+esc(draft.pass||'')+'">'+
+  (up?'<input id="au-org" class="gap" placeholder="'+(authRole==='owner'?t('st_name'):t('wh_nm'))+'" autocomplete="off" value="'+esc(draft.org||'')+'"><input id="au-addr" class="gap" placeholder="'+t('st_addr')+'" autocomplete="off" value="'+esc(draft.addr||'')+'">':'')+
+  '<button class="btn full gap" data-a="auth">'+(up?t('a_signup'):t('a_signin'))+'</button></div>';
+}
+
+/* ================= chat ================= */
+function chatView(){
+  var r=R(chatReq),role=me.role,msgs=DB.chats[chatReq]||[];
+  if(!r)return '';
+  var other=role==='owner'?esc(N((DB.warehouses.filter(function(w){return w.id===r.wh})[0]||{}).name)||t('wh_name')):esc(N(store(r.storeId).name));
+  return '<button class="chip back" data-a="chatclose">'+t('back')+'</button><h2>'+t('chat')+': '+other+'</h2>'+
+  '<div class="msgs">'+(msgs.length?msgs.map(function(m){
+    return '<div class="msg '+(m.from===role?'me':'he')+'">'+esc(m.text)+'<small>'+new Date(m.ts).toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'})+'</small></div>';
+  }).join(''):'<div class="empty"><div class="ic">💬</div>'+t('chat_empty')+'</div>')+'</div>'+
+  '<div class="chatbar"><div class="in"><input id="cm" placeholder="'+t('chat_ph')+'" autocomplete="off" maxlength="500"><button class="btn" data-a="csend" aria-label="send">➤</button></div></div>';
+}
+
+/* ================= owner ================= */
+function whSelect(){
+  if(!DB.warehouses.length)return '<div class="card tight"><div class="sm mut">'+t('no_wh')+'</div></div>';
+  var cur=selWh();
+  return '<div class="card tight"><div class="mut sm" style="margin-bottom:6px">'+t('wh_pick')+'</div><select id="whsel">'+DB.warehouses.map(function(w){return '<option value="'+esc(w.id)+'"'+(w.id===cur?' selected':'')+'>'+esc(N(w.name))+(w.addr?' — '+esc(N(w.addr)):'')+'</option>'}).join('')+'</select><div class="xs mut" style="margin-top:6px">'+t('wh_note')+'</div></div>';
+}
+function owner(){
+  var st=myStore();
+  if(!st)return '<div class="empty"><div class="ic">!</div>'+t('offline')+'</div>';
+  var pl=DB.products,outN=pl.filter(function(p){return ws(p).out}).length;
+  var mine=DB.requests.slice().sort(function(a,b){return b.created-a.created});
+  var html='',unread=unreadTotal('owner',mine);
+  if(tab==='home'){
+    var left=Math.ceil((st.subEnd-Date.now())/DAY),act=active(st),lastReq=mine[0];
+    html+='<h2>'+esc(N(st.name))+'</h2>'+
+    '<button class="sos" data-a="tab" data-t="walk"><b>'+t('sos_t')+'</b><span>'+t('sos_d')+'</span></button>'+
+    '<div class="card gap"><div class="row sp"><div><div class="mut sm">'+t('sub_h')+'</div><h3>'+(act?t('days_left',left):t('sub_end'))+'</h3></div>'+
+    '<span class="tag '+(act?'ok':'bad')+'">'+(act?t('active'):t('inactive'))+'</span></div>'+
+    (act?'':'<p class="sm mut gap">'+t('sub_lock')+'</p><button class="btn full gap" data-a="tab" data-t="sub">'+t('sub_extend')+'</button>')+'</div>'+
+    '<div class="grid2"><div class="card"><div class="mut sm">'+t('open_n')+'</div><div class="big">'+mine.filter(function(r){return r.status!=='paid'}).length+'</div></div>'+
+    '<div class="card"><div class="mut sm">'+t('week_n')+'</div><div class="big">'+mine.filter(function(r){return r.status==='paid'&&r.paidTs&&Date.now()-r.paidTs<7*DAY}).length+'</div></div></div>'+
+    (lastReq?'<div class="card gap"><div class="row sp"><div><h3>'+t('repeat_t')+'</h3><div class="mut sm">'+t('repeat_d',lastReq.items.length)+'</div></div><button class="btn sm" data-a="repeat" data-id="'+lastReq.id+'">↻</button></div></div>':'');
+  }
+  if(tab==='walk'){
+    var q=Q.trim().toLowerCase();
+    var shown=pl.filter(function(p){return !q||['tg','ru','en'].some(function(l){return (p.name[l]||'').toLowerCase().indexOf(q)>=0})});
+    var cats=[];shown.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+    html+='<div class="row sp"><h2>'+t('walk_h')+'</h2><button class="chip" data-a="mic" aria-label="mic">🎙</button></div>'+
+    '<p class="mut sm" style="margin:-8px 0 12px">'+t('walk_d')+' '+t('owner_pr')+'</p>'+whSelect()+
+    '<input id="srch" value="'+esc(Q)+'" placeholder="'+t('search')+'" autocomplete="off" style="margin-bottom:12px">';
+    if(!shown.length)html+='<div class="empty"><div class="ic">✦</div>'+t('nothing')+'</div>';
+    cats.forEach(function(c){
+      html+='<div class="card tight"><div class="mut sm" style="margin-bottom:2px">'+t('cat_'+c)+'</div>'+
+      shown.filter(function(p){return p.cat===c}).map(function(p){
+        var w=ws(p),pr=priceOf(p);
+        return '<div class="item '+(w.out?'out':'')+'"><div class="row grow" data-a="out" data-id="'+p.id+'" role="button" tabindex="0"><div class="tick">✓</div><div class="grow"><div class="nm">'+esc(N(p.name))+'</div><div class="xs mut">'+(pr>0?fmt(pr)+' '+t('cur'):t('no_price'))+' / '+t('u_'+p.unit)+'</div></div></div>'+
+        '<div class="step"><button data-a="dec" data-id="'+p.id+'" aria-label="−">−</button><b>'+w.qty+'</b><button data-a="inc" data-id="'+p.id+'" aria-label="+">+</button><span class="xs mut">'+t('u_'+p.unit)+'</span></div></div>';
+      }).join('')+'</div>';
+    });
+    html+='<div class="card"><h3 style="margin-bottom:10px">'+t('np_h')+'</h3>'+
+    '<input id="np-name" placeholder="'+t('np_name')+'" autocomplete="off" maxlength="60">'+
+    '<select id="np-unit" class="gap">'+['pcs','kg','l','pack','box'].map(function(u){return '<option value="'+u+'">'+t('u_'+u)+'</option>'}).join('')+'</select>'+
+    '<button class="btn ghost full gap" data-a="addp">'+t('add')+'</button></div>'+
+    '<div class="sticky"><button class="btn full" data-a="send" '+(outN&&selWh()?'':'disabled')+'>'+t('send_b',outN)+'</button></div>';
+  }
+  if(tab==='reqs'){
+    html+='<h2>'+t('orders_h')+'</h2>';
+    if(!mine.length)html+='<div class="empty"><div class="ic">✦</div>'+t('empty_o')+'</div>';
+    mine.forEach(function(r){
+      var un=unreadFor(r.id,'owner');
+      var wn=(DB.warehouses.filter(function(w){return w.id===r.wh})[0]||{}).name;
+      html+='<div class="card"><div class="row sp"><div><h3>'+t('kinds',r.items.length,reqQty(r))+'</h3><div class="mut sm">'+dateS(r.created)+(wn?' · '+esc(N(wn)):'')+'</div></div><div class="big" style="font-size:22px">'+money(reqTotal(r))+'</div></div>'+
+      timeline(r)+'<div class="sm mut gap">'+itemsText(r)+'</div>'+
+      '<div class="row gap" style="flex-wrap:wrap">'+
+      (r.status!=='new'?'<button class="btn sm ghost grow" data-a="chat" data-id="'+r.id+'">💬 '+t('chat')+(un?' ('+un+')':'')+'</button>':'')+
+      '<button class="btn sm ghost grow" data-a="repeat" data-id="'+r.id+'">↻ '+t('repeat_s')+'</button>'+
+      (r.status==='new'?'<button class="btn sm ghost grow" data-a="cancel" data-id="'+r.id+'">'+t('cancel_b')+'</button>':'')+'</div>'+
+      (r.status==='delivered'?'<button class="btn full gap" data-a="paid" data-id="'+r.id+'">'+t('paid_b')+'</button>':'')+'</div>';
+    });
+  }
+  if(tab==='rep'){
+    var paid=mine.filter(function(r){return r.status==='paid'&&r.paidTs&&Date.now()-r.paidTs<30*DAY});
+    html+='<h2>'+t('rep_h')+'</h2>';
+    if(!paid.length)html+='<div class="empty"><div class="ic">◈</div>'+t('rep_none')+'</div>';
+    else{
+      var spent=paid.reduce(function(a,r){return a+reqTotal(r)},0);
+      var withDel=paid.filter(function(r){return r.delTs});
+      var avg=withDel.length?withDel.reduce(function(a,r){return a+(r.delTs-r.created)},0)/withDel.length:0;
+      var top={};
+      mine.forEach(function(r){r.items.forEach(function(i){var k=N(i.name);top[k]=(top[k]||0)+1})});
+      var topArr=Object.keys(top).map(function(k){return {n:k,c:top[k]}}).sort(function(a,b){return b.c-a.c}).slice(0,5);
+      var tm=topArr.length?topArr[0].c:1;
+      html+='<div class="card"><div class="mut sm">'+t('rep_spent')+'</div><div class="big" data-count="'+Math.round(spent)+'" data-suf=" '+t('cur')+'">0</div></div>'+
+      '<div class="grid2"><div class="card"><div class="mut sm">'+t('rep_cnt')+'</div><div class="big">'+paid.length+'</div></div><div class="card"><div class="mut sm">'+t('rep_avg')+'</div><div class="big" style="font-size:22px">'+(avg?dur(avg):'—')+'</div></div></div>'+
+      '<div class="card gap"><h3>'+t('rep_7')+'</h3>'+barsHtml(last7(mine.filter(function(r){return r.status==='paid'}),'paidTs'))+'</div>'+
+      '<div class="card"><h3>'+t('rep_top')+'</h3>'+topArr.map(function(x){return '<div class="gap"><div class="row sp sm"><span>'+esc(x.n)+'</span><span class="gold">×'+x.c+'</span></div><div class="hbar"><i style="width:'+Math.round(x.c/tm*100)+'%"></i></div></div>'}).join('')+'</div>';
+    }
+  }
+  if(tab==='sub'){
+    var pays=DB.payments.slice().sort(function(a,b){return b.ts-a.ts});
+    var pend=pays.filter(function(p){return p.status==='pending'}).length;
+    html+='<h2>'+t('sub_h')+'</h2><div class="card"><div class="mut sm">'+t('price_m')+'</div><div class="big">'+FEE+' '+t('cur')+'</div>'+
+    '<p class="sm mut gap">'+t('sub_p')+'</p></div>'+
+    '<div class="card"><h3>'+t('pay_h')+'</h3><p class="sm mut gap">'+t('pay_p',FEE)+'</p>'+
+    '<input id="paycode" class="gap" placeholder="'+t('pay_code')+'" autocomplete="off" maxlength="80">'+
+    '<button class="btn full gap" data-a="pay" '+(pend?'disabled':'')+'>'+(pend?t('pay_wait'):t('pay_send'))+'</button></div>';
+    if(pays.length)html+='<div class="card"><h3>'+t('pay_hist')+'</h3>'+pays.map(function(p){return '<div class="row sp item"><div><div>'+esc(p.code)+'</div><div class="xs mut">'+dateS(p.ts)+'</div></div><span class="tag '+(p.status==='ok'?'ok':p.status==='rejected'?'bad':'')+'">'+(p.status==='ok'?t('pay_ok'):p.status==='rejected'?t('pay_rej'):t('pay_pend'))+'</span></div>'}).join('')+'</div>';
+  }
+  return html+nav([['home',t('t_home'),'⌂'],['walk',t('t_walk'),'✓'],['reqs',t('t_reqs'),'☰',unread],['rep',t('t_rep'),'◈'],['sub',t('t_sub'),'★']]);
+}
+
+/* ================= warehouse ================= */
+function wh(){
+  var html='',queue=DB.requests.filter(function(r){return r.status==='new'}).sort(function(a,b){return a.created-b.created});
+  var mineAll=DB.requests.filter(function(r){return r.status!=='paid'&&r.status!=='new'}).sort(function(a,b){return a.created-b.created});
+  var unread=unreadTotal('wh',mineAll);
+  if(tab==='home'||tab==='queue'){
+    var stores={};queue.forEach(function(r){stores[r.storeId]=1});
+    var items=queue.reduce(function(a,r){return a+reqQty(r)},0);
+    html+='<h2>'+t('queue_h')+'</h2><div class="sum"><div class="card"><div class="mut sm">'+t('q_stores')+'</div><div class="big">'+Object.keys(stores).length+'</div></div><div class="card"><div class="mut sm">'+t('q_items')+'</div><div class="big">'+items+'</div></div></div>';
+    if(!queue.length)html+='<div class="empty"><div class="ic">✦</div>'+t('q_empty')+'</div>';
+    queue.forEach(function(r,i){
+      var st=store(r.storeId),open=openReq===r.id;
+      var miss=r.items.filter(function(it){return !(it.price>0)});
+      html+='<div class="card">'+(i===0?'<span class="tag ok" style="margin-bottom:8px">'+t('first')+'</span>':'')+
+      '<div class="row sp" data-a="open" data-id="'+r.id+'" role="button" tabindex="0"><div class="grow"><h3>'+esc(N(st.name))+'</h3><div class="mut sm">'+esc(N(st.addr))+'</div></div><div style="text-align:right"><div class="gold">'+dur(Date.now()-r.created)+'</div><div class="xs mut">'+t('waiting')+'</div></div></div>'+
+      '<div class="row sp gap"><div class="sm">'+t('kinds',r.items.length,reqQty(r))+'</div><div class="gold">'+money(reqTotal(r))+'</div></div>'+
+      (miss.length?'<div class="tag bad gap">'+t('pr_warn',miss.map(function(it){return esc(N(it.name))}).join(', '))+'</div>':'')+
+      (open?'<hr>'+r.items.map(function(it){return '<div class="row sp sm" style="padding:3px 0"><span>'+esc(N(it.name))+'</span><span class="mut">'+it.qty+' '+t('u_'+it.unit)+'</span></div>'}).join(''):'')+
+      '<button class="btn full gap" data-a="accept" data-id="'+r.id+'">'+t('accept')+'</button></div>';
+    });
+  }
+  if(tab==='mine'){
+    html+='<h2>'+t('mine_h')+'</h2>';
+    if(!mineAll.length)html+='<div class="empty"><div class="ic">✦</div>'+t('mine_e')+'</div>';
+    mineAll.forEach(function(r){
+      var st=store(r.storeId),label=r.status==='accepted'?t('go_b'):r.status==='onway'?t('done_b'):null,un=unreadFor(r.id,'wh');
+      html+='<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(st.name))+'</h3><div class="mut sm">'+esc(N(st.addr))+'</div></div><div class="gold">'+money(reqTotal(r))+'</div></div>'+
+      timeline(r)+'<div class="sm mut gap">'+itemsText(r)+'</div>'+
+      '<button class="btn sm ghost full gap" data-a="chat" data-id="'+r.id+'">💬 '+t('chat')+(un?' ('+un+')':'')+'</button>'+
+      (label?'<button class="btn full gap" data-a="adv" data-id="'+r.id+'">'+label+'</button>':'<p class="sm gold gap">'+t('wait_pay')+'</p>')+'</div>';
+    });
+  }
+  if(tab==='prices'){
+    var pr=myPrices(),cat=catalog().sort(function(a,b){return (pr[a.k]>0?1:0)-(pr[b.k]>0?1:0)});
+    html+='<h2>'+t('pr_h')+'</h2><p class="mut sm" style="margin:-8px 0 12px">'+t('pr_d')+'</p><div class="card tight">'+
+    cat.map(function(c){
+      var has=pr[c.k]>0;
+      return '<div class="item"><div class="grow"><div>'+esc(N(c.name))+'</div><div class="xs '+(has?'mut':'gold')+'">'+(has?t('u_'+c.unit):t('no_price')+' / '+t('u_'+c.unit))+'</div></div>'+
+      '<input type="number" min="0" step="0.1" inputmode="decimal" style="width:110px" data-pk="'+esc(c.k)+'" value="'+(has?pr[c.k]:'')+'" placeholder="'+t('pr_ph')+'" aria-label="'+esc(N(c.name))+'"></div>';
+    }).join('')+'</div>';
+  }
+  if(tab==='earn'){
+    var paid=DB.requests.filter(function(r){return r.status==='paid'});
+    var wt=DB.requests.filter(function(r){return r.status==='delivered'});
+    var total=paid.reduce(function(a,r){return a+reqTotal(r)},0);
+    html+='<h2>'+t('earn_h')+'</h2><div class="card"><div class="mut sm">'+t('earn_got')+'</div><div class="big" data-count="'+Math.round(total)+'" data-suf=" '+t('cur')+'">0</div>'+
+    '<div class="sm mut gap">'+t('earn_wait',money(wt.reduce(function(a,r){return a+reqTotal(r)},0)))+'</div></div>'+
+    '<div class="card"><h3>'+t('earn_w')+'</h3>'+barsHtml(last7(paid,'paidTs'))+'</div>'+
+    '<div class="card"><div class="row sp"><span>'+t('earn_n')+'</span><b class="gold">'+paid.length+'</b></div></div>';
+  }
+  return html+nav([['queue',t('t_queue'),'☰'],['mine',t('t_mine'),'📦',unread],['prices',t('t_prices'),'🏷',missingPrices().length],['earn',t('t_earn'),'＄']]);
+}
+
+/* ================= admin ================= */
+function admin(){
+  var html='',act=DB.stores.filter(active).length,pend=DB.payments.filter(function(p){return p.status==='pending'});
+  if(tab==='home'||tab==='dash'){
+    var paid=DB.requests.filter(function(r){return r.status==='paid'});
+    var vol=paid.reduce(function(a,r){return a+reqTotal(r)},0);
+    var byStore={};DB.requests.forEach(function(r){byStore[r.storeId]=(byStore[r.storeId]||0)+reqTotal(r)});
+    var top=Object.keys(byStore).map(function(k){return {s:store(k),v:byStore[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,3);
+    var tm=top.length?Math.max(top[0].v,1):1;
+    html+='<h2>'+t('adm_h')+'</h2><div class="card"><div class="mut sm">'+t('adm_rev')+'</div><div class="big" data-count="'+(act*FEE)+'" data-suf=" '+t('cur')+'">0</div><div class="sm mut gap">'+t('adm_rev_d',act,FEE)+'</div></div>'+
+    '<div class="grid2"><div class="card"><div class="mut sm">'+t('adm_st')+'</div><div class="big" data-count="'+DB.stores.length+'">0</div></div><div class="card"><div class="mut sm">'+t('adm_exp')+'</div><div class="big" data-count="'+(DB.stores.length-act)+'">0</div></div></div>'+
+    '<div class="grid2 gap"><div class="card"><div class="mut sm">'+t('adm_rq')+'</div><div class="big" data-count="'+DB.requests.length+'">0</div></div><div class="card"><div class="mut sm">'+t('adm_vol')+'</div><div class="big" style="font-size:24px" data-count="'+Math.round(vol)+'" data-suf=" '+t('cur')+'">0</div></div></div>'+
+    (top.length?'<div class="card gap"><h3>'+t('adm_top')+'</h3>'+top.map(function(x){return '<div class="gap"><div class="row sp sm"><span>'+esc(N(x.s.name))+'</span><span class="gold">'+money(x.v)+'</span></div><div class="hbar"><i style="width:'+Math.round(x.v/tm*100)+'%"></i></div></div>'}).join('')+'</div>':'');
+  }
+  if(tab==='stores'){
+    html+='<h2>'+t('adm_st')+'</h2>';
+    if(!DB.stores.length)html+='<div class="empty"><div class="ic">✦</div>—</div>';
+    html+=DB.stores.map(function(s){
+      var a=active(s);
+      return '<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(s.name))+'</h3><div class="mut sm">'+esc(N(s.addr))+'</div></div><span class="tag '+(a?'ok':'bad')+'">'+(a?t('days_s',Math.ceil((s.subEnd-Date.now())/DAY)):t('over'))+'</span></div>'+
+      '<div class="row gap"><button class="btn sm grow" data-a="ext" data-id="'+s.id+'">'+t('ext')+'</button><button class="btn sm ghost grow" data-a="block" data-id="'+s.id+'">'+t('block')+'</button></div></div>';
+    }).join('');
+  }
+  if(tab==='pays'){
+    html+='<h2>'+t('pays_h')+'</h2>';
+    if(!pend.length)html+='<div class="empty"><div class="ic">✦</div>'+t('pays_e')+'</div>';
+    pend.forEach(function(p){
+      var s=store(p.storeId);
+      html+='<div class="card"><div class="row sp"><div><h3>'+esc(N(s.name))+'</h3><div class="mut sm">'+t('code_l',esc(p.code))+'</div></div><div class="gold">'+FEE+' '+t('cur')+'</div></div>'+
+      '<div class="row gap"><button class="btn sm grow" data-a="approve" data-id="'+p.id+'">'+t('approve')+'</button><button class="btn sm ghost grow" data-a="reject" data-id="'+p.id+'">'+t('reject')+'</button></div></div>';
+    });
+  }
+  return html+nav([['dash',t('t_dash'),'◈'],['stores',t('t_stores'),'🏬'],['pays',t('t_pays'),'＄',pend.length]]);
+}
+
+/* ================= render ================= */
+function r(){
+  var y=window.scrollY,app=$('#app'),body,fid=null,fpos=0,fval='',ae=document.activeElement;
+  if(ae&&ae.id&&(ae.id==='srch'||ae.id==='cm')){fid=ae.id;fval=ae.value;try{fpos=ae.selectionStart}catch(e){}}
+  document.body.classList.toggle('v2',P.design!=='v1');
+  document.documentElement.lang=P.lang;
+  if(phase==='boot')body=bootView();
+  else if(phase==='fatal')body=fatalView();
+  else if(phase==='auth'||!me)body=authView();
+  else if(chatReq&&R(chatReq))body=header()+'<main>'+chatView()+'</main>';
+  else{
+    var v=me.role==='owner'?owner():me.role==='wh'?wh():admin();
+    body=header()+'<main class="'+(lastTab!==tab?'enter':'')+'">'+v+'</main>';
+  }
+  lastTab=tab;app.innerHTML=body;
+  if(chatReq&&me&&phase==='app'){P.read[chatReq+'|'+me.role]=Date.now();saveP();window.scrollTo(0,document.body.scrollHeight)}else window.scrollTo(0,y);
+  if(fid){var el=document.getElementById(fid);if(el){if(fid==='cm')el.value=fval;el.focus();try{el.setSelectionRange(fpos,fpos)}catch(e){}}}
+  countUp();
+}
+function pushNav(){try{history.pushState({t:tab,c:chatReq},'')}catch(e){}}
+function setTab(x){tab=x;lastTab=null;chatReq=null;Q='';window.scrollTo(0,0);pushNav();r()}
+window.addEventListener('popstate',function(e){
+  var st=e.state;if(!me||phase!=='app')return;
+  if(st&&st.t){tab=st.t;chatReq=st.c||null;lastTab=null;r()}
+});
+try{history.replaceState({t:tab,c:null},'')}catch(e){}
+
+/* ================= server layer ================= */
+async function q(p){var res=await p;if(res.error)throw res.error;return res.data||[]}
+function defaultTab(role){return role==='owner'?'home':role==='wh'?'queue':'dash'}
+function mapMsgs(rows){
+  var out={};
+  rows.forEach(function(m){(out[m.request_id]=out[m.request_id]||[]).push({id:m.id,from:m.sender_role,text:m.body,ts:ms(m.created_at)})});
+  return out;
+}
+function mapPrices(rows){
+  var out={};
+  rows.forEach(function(p){(out[p.warehouse_id]=out[p.warehouse_id]||{})[p.pkey]=Number(p.price)});
+  return out;
+}
+async function loadProducts(){
+  var rows=await q(sb.from('products').select('*').eq('store_id',me.storeId).order('created_at',{ascending:true}));
+  if(!rows.length){
+    var ins=defaultList().map(function(d){return {store_id:me.storeId,name:d.name,cat:d.cat,unit:d.unit}});
+    await q(sb.from('products').insert(ins).select());
+    rows=await q(sb.from('products').select('*').eq('store_id',me.storeId).order('created_at',{ascending:true}));
+  }
+  DB.products=rows.map(function(p){return {id:p.id,name:p.name,cat:p.cat,unit:p.unit}});
+}
+async function loadAll(){
+  var role=me.role;
+  if(role==='owner'){
+    var st=await q(sb.from('stores').select('*').eq('owner_id',me.id));
+    DB.stores=st.map(mapStore);me.storeId=st[0]?st[0].id:null;
+    if(!me.storeId)throw new Error('store missing');
+    var res=await Promise.all([
+      q(sb.from('warehouses').select('*').order('name')),
+      q(sb.from('warehouse_prices').select('*')),
+      q(sb.from('requests').select('*').eq('store_id',me.storeId).order('created_at',{ascending:false})),
+      q(sb.from('payments').select('*').eq('store_id',me.storeId).order('created_at',{ascending:false})),
+      q(sb.from('messages').select('*').order('created_at',{ascending:true})),
+      loadProducts()
+    ]);
+    DB.warehouses=res[0].map(mapWh);DB.prices=mapPrices(res[1]);DB.requests=res[2].map(mapReq);DB.payments=res[3].map(mapPay);DB.chats=mapMsgs(res[4]);
+  }else if(role==='wh'){
+    var w=await q(sb.from('warehouses').select('*').eq('owner_id',me.id));
+    DB.warehouses=w.map(mapWh);me.whId=w[0]?w[0].id:null;
+    if(!me.whId)throw new Error('warehouse missing');
+    var res2=await Promise.all([
+      q(sb.from('stores').select('*')),
+      q(sb.from('warehouse_prices').select('*').eq('warehouse_id',me.whId)),
+      q(sb.from('requests').select('*').eq('warehouse_id',me.whId).order('created_at',{ascending:true})),
+      q(sb.from('messages').select('*').order('created_at',{ascending:true}))
+    ]);
+    DB.stores=res2[0].map(mapStore);DB.prices=mapPrices(res2[1]);DB.requests=res2[2].map(mapReq);DB.chats=mapMsgs(res2[3]);DB.payments=[];
+  }else{
+    var res3=await Promise.all([
+      q(sb.from('stores').select('*').order('created_at')),
+      q(sb.from('warehouses').select('*')),
+      q(sb.from('requests').select('*').order('created_at',{ascending:false})),
+      q(sb.from('payments').select('*').order('created_at',{ascending:false}))
+    ]);
+    DB.stores=res3[0].map(mapStore);DB.warehouses=res3[1].map(mapWh);DB.requests=res3[2].map(mapReq);DB.payments=res3[3].map(mapPay);DB.chats={};DB.prices={};
+  }
+}
+function subscribe(){
+  try{
+    if(chan){sb.removeChannel(chan);chan=null}
+    chan=sb.channel('zk-'+me.id);
+    ['requests','messages','payments','stores','warehouse_prices'].forEach(function(tb){chan.on('postgres_changes',{event:'*',schema:'public',table:tb},schedule)});
+    chan.subscribe();
+  }catch(e){}
+}
+function schedule(){clearTimeout(rt);rt=setTimeout(refresh,500)}
+async function refresh(){
+  if(!me||phase!=='app')return;
+  if(busy){schedule();return}
+  try{await loadAll()}catch(e){return}
+  var ae=document.activeElement;
+  if(ae&&((ae.tagName==='INPUT'&&ae.id!=='srch'&&ae.id!=='cm')||ae.tagName==='SELECT')){pendingRender=true;return}
+  r();
+}
+document.addEventListener('focusout',function(){if(pendingRender){pendingRender=false;setTimeout(r,600)}});
+setInterval(function(){if(me&&phase==='app'&&document.visibilityState==='visible')schedule()},45000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&me)schedule()});
+
+async function afterLogin(user){
+  var pr=await sb.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
+  if(pr.error||!pr.data){await sb.auth.signOut();throw new Error('profile missing')}
+  me={id:user.id,email:user.email,role:pr.data.role,storeId:null,whId:null};
+  tab=defaultTab(me.role);lastTab=null;chatReq=null;walk={};
+  await loadAll();
+  phase='app';subscribe();pushNav();r();
+}
+function resetSession(){
+  try{if(chan&&sb)sb.removeChannel(chan)}catch(e){}
+  chan=null;me=null;phase='auth';chatReq=null;walk={};
+  DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[]};
+}
+async function boot(){
+  phase='boot';r();
+  try{
+    if(!sb){
+      if(!window.supabase){phase='fatal';fatalMsg=t('offline');r();return}
+      sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+      sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'&&me){resetSession();r()}});
+    }
+    var s=await sb.auth.getSession();
+    if(s.data&&s.data.session){await afterLogin(s.data.session.user)}
+    else{phase='auth';r()}
+  }catch(e){
+    phase='fatal';fatalMsg=t('offline');r();
+  }
+}
+function authErr(e){
+  var m=(e&&e.message||'').toLowerCase();
+  if(m.indexOf('invalid login')>=0)return t('a_bad');
+  if(m.indexOf('already')>=0)return t('a_exists');
+  if(m.indexOf('at least')>=0||m.indexOf('weak')>=0)return t('a_short');
+  if(m.indexOf('fetch')>=0||m.indexOf('network')>=0)return t('offline');
+  return t('err',e&&e.message||'?');
+}
+function failMsg(e){
+  var m=(e&&e.message||'').toLowerCase();
+  if(m.indexOf('prices required')>=0)return t('pr_need');
+  if(m.indexOf('row-level security')>=0)return t('no_sub');
+  if(m.indexOf('fetch')>=0||m.indexOf('network')>=0)return t('offline');
+  return t('err',e&&e.message||'?');
+}
+async function run(fn){
+  if(busy)return;busy=true;
+  try{await fn()}catch(e){toast(failMsg(e))}
+  finally{busy=false}
+}
+function center(e){try{var b=e.target.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}catch(x){return [0,0]}}
+
+/* ---- network actions ---- */
+async function doAuth(){
+  var email=($('#au-email').value||'').trim(),pass=$('#au-pass').value||'';
+  draft.email=email;draft.pass=pass;
+  if(!email||!pass){toast(t('a_need'));return}
+  if(authMode==='in'){
+    var r1=await sb.auth.signInWithPassword({email:email,password:pass});
+    if(r1.error){toast(authErr(r1.error));return}
+    draft={};await afterLogin(r1.data.user);
+  }else{
+    var org=($('#au-org').value||'').trim(),addr=($('#au-addr').value||'').trim();
+    draft.org=org;draft.addr=addr;
+    if(!org){toast(t('a_need_org'));return}
+    var r2=await sb.auth.signUp({email:email,password:pass,options:{data:{role:authRole,org_name:org,address:addr}}});
+    if(r2.error){toast(authErr(r2.error));return}
+    if(r2.data&&r2.data.user&&r2.data.user.identities&&r2.data.user.identities.length===0){toast(t('a_exists'));return}
+    if(r2.data&&r2.data.session){draft={};await afterLogin(r2.data.user)}
+    else{authMode='in';draft={email:email};toast(t('a_confirm'),7000);r()}
+  }
+}
+async function doLogout(){
+  try{await sb.auth.signOut()}catch(e){}
+  resetSession();r();
+}
+async function doAddProduct(){
+  var pn=($('#np-name').value||'').trim().slice(0,60);
+  if(!pn){toast(t('need_name'));return}
+  var row=await q(sb.from('products').insert({store_id:me.storeId,name:{tg:pn,ru:pn,en:pn},cat:'new',unit:$('#np-unit').value}).select());
+  await loadProducts();
+  var np=DB.products.filter(function(p){return p.id===row[0].id})[0];
+  if(np){var w=ws(np);w.out=true;w.qty=1}
+  r();toast(t('added'));
+}
+async function doSend(c){
+  var st=myStore();
+  if(!active(st)){toast(t('no_sub'));setTab('sub');return}
+  var wid=selWh();
+  if(!wid){toast(t('pick_wh_first'));return}
+  var out=DB.products.filter(function(p){return ws(p).out});
+  if(!out.length)return;
+  await q(sb.from('requests').insert({store_id:me.storeId,warehouse_id:wid,items:out.map(function(p){return {pid:p.id,name:p.name,qty:ws(p).qty,unit:p.unit}})}).select());
+  out.forEach(function(p){walk[p.id]={out:false,qty:1}});
+  await loadAll();
+  burst(c[0],c[1]);toast(t('sent'));tab='reqs';lastTab=null;pushNav();r();
+}
+async function doRepeat(id){
+  var rr=R(id);if(!rr)return;
+  walk={};
+  for(var i=0;i<rr.items.length;i++){
+    var it=rr.items[i],m=DB.products.filter(function(p){return p.id===it.pid||nkey(p.name)===nkey(it.name)})[0];
+    if(!m){
+      var row=await q(sb.from('products').insert({store_id:me.storeId,name:it.name,cat:'new',unit:it.unit}).select());
+      await loadProducts();
+      m=DB.products.filter(function(p){return p.id===row[0].id})[0];
+    }
+    if(m){var w=ws(m);w.out=true;w.qty=Number(it.qty)}
+  }
+  toast(t('repeated'));setTab('walk');
+}
+async function doCancel(id){
+  await q(sb.from('requests').delete().eq('id',id).select());
+  await loadAll();r();toast(t('cancelled'));
+}
+async function doPaid(id,c){
+  var d=await q(sb.from('requests').update({status:'paid'}).eq('id',id).select());
+  if(!d.length)throw new Error('not updated');
+  await loadAll();burst(c[0],c[1]);r();toast(t('paid_ok'));
+}
+async function doPay(){
+  var code=($('#paycode').value||'').trim();
+  if(!code){toast(t('pay_need'));return}
+  await q(sb.from('payments').insert({store_id:me.storeId,code:code.slice(0,80)}).select());
+  await loadAll();r();toast(t('pay_sent'));
+}
+async function doAccept(id,c){
+  var rq=R(id);
+  if(!rq||rq.status!=='new'){toast(t('taken'));await loadAll();r();return}
+  if(rq.items.some(function(i){return !(i.price>0)})){toast(t('pr_need'));setTab('prices');return}
+  var d=await q(sb.from('requests').update({status:'accepted'}).eq('id',id).eq('status','new').select());
+  if(!d.length){toast(t('taken'));await loadAll();r();return}
+  await loadAll();burst(c[0],c[1]);toast(t('acc_ok'));setTab('mine');
+}
+async function doAdv(id,c){
+  var rq=R(id),next=rq.status==='accepted'?'onway':'delivered';
+  var d=await q(sb.from('requests').update({status:next}).eq('id',id).eq('status',rq.status).select());
+  if(!d.length)throw new Error('not updated');
+  await loadAll();
+  if(next==='delivered'){burst(c[0],c[1]);toast(t('got_pay'))}else toast(t('safe'));
+  r();
+}
+async function doPrice(key,val){
+  var v=parseFloat(val);
+  if(isNaN(v)||v<0){toast(t('pr_bad'));return}
+  await q(sb.from('warehouse_prices').upsert({warehouse_id:me.whId,pkey:key,price:v},{onConflict:'warehouse_id,pkey'}).select());
+  await loadAll();toast(t('pr_saved'));r();
+}
+async function doChatSend(){
+  var inp=$('#cm'),txt=(inp&&inp.value||'').trim();
+  if(!txt||!chatReq)return;
+  var row=await q(sb.from('messages').insert({request_id:chatReq,sender_id:me.id,sender_role:me.role,body:txt.slice(0,500)}).select());
+  (DB.chats[chatReq]=DB.chats[chatReq]||[]).push({id:row[0].id,from:me.role,text:row[0].body,ts:ms(row[0].created_at)});
+  r();
+}
+async function doAdmin(rpc,args,okMsg,c){
+  var res=await sb.rpc(rpc,args);
+  if(res.error)throw res.error;
+  await loadAll();if(c)burst(c[0],c[1]);r();toast(okMsg);
+}
+
+/* ================= actions ================= */
+function act(a,d,e){
+  var c=center(e);
+  switch(a){
+    case 'setlang': P.lang=d.l;saveP();r();break;
+    case 'lang': P.lang=LANGS[(li()+1)%3];saveP();r();break;
+    case 'design': P.design=P.design==='v1'?'v2':'v1';saveP();r();toast(t(P.design==='v1'?'design_v1':'design_v2'));break;
+    case 'retry': boot();break;
+    case 'amode': draft.email=($('#au-email')||{}).value||'';draft.pass=($('#au-pass')||{}).value||'';draft.org=($('#au-org')||{}).value||draft.org;draft.addr=($('#au-addr')||{}).value||draft.addr;authMode=d.m;r();break;
+    case 'arole': draft.email=($('#au-email')||{}).value||'';draft.pass=($('#au-pass')||{}).value||'';draft.org=($('#au-org')||{}).value||'';draft.addr=($('#au-addr')||{}).value||'';authRole=d.r;r();break;
+    case 'auth': run(doAuth);break;
+    case 'logout': run(doLogout);break;
+    case 'tab': setTab(d.t);break;
+    case 'out': var p=DB.products.filter(function(x){return x.id===d.id})[0];if(p){var w=ws(p);w.out=!w.out;if(w.out&&w.qty<1)w.qty=1;buzz();r()}break;
+    case 'inc': var p1=DB.products.filter(function(x){return x.id===d.id})[0];if(p1){ws(p1).qty++;r()}break;
+    case 'dec': var p2=DB.products.filter(function(x){return x.id===d.id})[0];if(p2){var w2=ws(p2);w2.qty=Math.max(1,w2.qty-1);r()}break;
+    case 'addp': run(doAddProduct);break;
+    case 'send': run(function(){return doSend(c)});break;
+    case 'repeat': run(function(){return doRepeat(d.id)});break;
+    case 'cancel': run(function(){return doCancel(d.id)});break;
+    case 'paid': run(function(){return doPaid(d.id,c)});break;
+    case 'pay': run(doPay);break;
+    case 'open': openReq=openReq===d.id?null:d.id;r();break;
+    case 'accept': run(function(){return doAccept(d.id,c)});break;
+    case 'adv': run(function(){return doAdv(d.id,c)});break;
+    case 'chat': chatReq=d.id;pushNav();r();break;
+    case 'chatclose': chatReq=null;r();break;
+    case 'csend': run(doChatSend);break;
+    case 'ext': run(function(){return doAdmin('admin_extend_store',{s:d.id,d:30},t('ext_ok'),null)});break;
+    case 'block': run(function(){return doAdmin('admin_block_store',{s:d.id},t('blk_ok'),null)});break;
+    case 'approve': run(function(){return doAdmin('admin_approve_payment',{p_id:d.id},t('appr_ok'),c)});break;
+    case 'reject': run(function(){return doAdmin('admin_reject_payment',{p_id:d.id},t('rej_ok'),null)});break;
+    case 'mic': voice();break;
+  }
+}
+function voice(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast(t('mic_no'));return}
+  var rec=new SR();rec.lang=P.lang==='en'?'en-US':'ru-RU';
+  toast(t('mic_listen'));
+  rec.onresult=function(ev){
+    var text=ev.results[0][0].transcript.toLowerCase(),hit=0;
+    DB.products.forEach(function(p){
+      var names=[p.name.tg,p.name.ru,p.name.en];
+      if(names.some(function(n){return n&&text.indexOf(n.toLowerCase().slice(0,4))>=0})){var w=ws(p);w.out=true;hit++}
+    });
+    r();toast(hit?t('mic_hit',hit):t('mic_miss'));
+  };
+  rec.onerror=function(){toast(t('mic_err'))};
+  try{rec.start()}catch(err){}
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;
+  act(b.dataset.a,b.dataset,e);
+});
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(!el)return;
+  if(el.id==='whsel'&&me){P.wh[me.id]=el.value;saveP();r();return}
+  if(el.dataset&&el.dataset.pk!==undefined&&me&&me.role==='wh'){var k=el.dataset.pk,v=el.value;run(function(){return doPrice(k,v)})}
+});
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='srch'){Q=e.target.value;r()}
+});
+document.addEventListener('keydown',function(e){
+  var tg=e.target;
+  if(e.key==='Enter'&&tg&&tg.id==='cm'){e.preventDefault();act('csend',{},e);return}
+  if(e.key==='Enter'&&tg&&(tg.id==='au-email'||tg.id==='au-pass'||tg.id==='au-org'||tg.id==='au-addr')){e.preventDefault();act('auth',{},e);return}
+  if((e.key==='Enter'||e.key===' ')&&tg&&tg.matches&&tg.matches('[role="button"][data-a]')){e.preventDefault();tg.click()}
+});
+/* web install support: builds a manifest only when served from a real website */
+try{
+  if((location.protocol==='https:'||location.protocol==='http:')&&location.hostname!=='localhost'){
+    var mf={name:'Захира',short_name:'Захира',lang:'tg',display:'standalone',background_color:'#0C0B09',theme_color:'#0C0B09',
+      start_url:location.origin+location.pathname,scope:location.origin+location.pathname,
+      icons:[{src:new URL('icon.png',location.href).href,sizes:'1024x1024',type:'image/png',purpose:'any'}]};
+    var ml=document.createElement('link');ml.rel='manifest';
+    ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));
+    document.head.appendChild(ml);
+  }
+}catch(e){}
+boot();
+
+/* splash (new design only, once per launch) */
+if(P.design!=='v1'){
+  var sp2=document.createElement('div');sp2.className='splash';
+  sp2.innerHTML='<div><div class="logo">З</div><div class="t">Захира</div></div>';
+  document.body.appendChild(sp2);
+  setTimeout(function(){sp2.classList.add('hide')},900);
+  setTimeout(function(){if(sp2.parentNode)sp2.parentNode.removeChild(sp2)},1700);
+}
+})();
+
+</script>
+</body>
+</html>
