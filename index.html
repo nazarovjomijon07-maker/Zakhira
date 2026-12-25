@@ -162,6 +162,25 @@ body.v2 .msg{animation:rise .3s ease-out both}
 .splash.hide{opacity:0;visibility:hidden}
 .splash .logo{margin:0 auto 14px;animation:pop 1s cubic-bezier(.2,1.4,.4,1)}
 .splash div.t{font-family:var(--serif);font-size:34px;text-align:center;background:linear-gradient(135deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== v3 additions ===== */
+.thumb{width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;overflow:hidden;flex:none;font-size:20px;color:var(--mut);position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+label.thumb{cursor:pointer}
+.thumb input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;border:0;cursor:pointer}
+.banner{border:1px solid rgba(229,128,111,.5);background:rgba(229,128,111,.1);color:#f3b6aa;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+.banner.warn{border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.1);color:var(--gold2)}
+.rc{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid rgba(212,175,55,.1)}
+.rcb{display:flex;gap:8px;flex-wrap:wrap}
+.rcb .btn{flex:1;min-width:92px}
+.stars{display:flex;gap:6px;margin-top:6px}
+.stars button{font-size:32px;line-height:1;color:var(--mut);padding:0 2px}
+.stars button:active{color:var(--gold)}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.up{color:var(--bad)} .down{color:var(--ok)}
+.strike{text-decoration:line-through;opacity:.6}
+.item.dis{opacity:.45}
+.tl div{font-size:10px}
 </style>
 </head>
 <body class="v2">
@@ -173,7 +192,7 @@ body.v2 .msg{animation:rise .3s ease-out both}
 'use strict';
 var SB_URL='https://rjmawozoetqgrytuumlz.supabase.co';
 var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqbWF3b3pvZXRxZ3J5dHV1bWx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NjI1NTcsImV4cCI6MjExMzIzODU1N30.sai_nBSw_AsUTY8KC7nEIZZ1V2-C4s3nMNSAEnZj3tI';
-var DAY=86400000,HOUR=3600000,MIN=60000,FEE=20,PREF='zakhira_prefs';
+var DAY=86400000,HOUR=3600000,MIN=60000,FEE=20,PREF='zakhira_prefs',SITE='https://nazarovjomijon07-maker.github.io/Zakhira/';
 var LANGS=['tg','ru','en'];
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -314,108 +333,220 @@ logout:['Баромад','Выйти','Log out'], tdesign:['Дизайн','Ди�
 cat_food:['Хӯрок','Продукты','Food'], cat_drink:['Нӯшокӣ','Напитки','Drinks'], cat_home:['Рӯзгор','Хозтовары','Household'], cat_new:['Нав','Новое','New'],
 u_pcs:['дона','шт.','pcs'], u_kg:['кг','кг','kg'], u_l:['л','л','L'], u_pack:['баста','пачка','pack'], u_box:['қуттӣ','коробка','box']
 };
-/* ---- extra translations (cloud version) ---- */
-D.a_signin=['Ворид шудан','Войти','Sign in'];
-D.a_signup=['Сабти ном','Регистрация','Sign up'];
-D.a_email=['Email','Email','Email'];
-D.a_pass=['Парол (камаш 6 аломат)','Пароль (минимум 6 символов)','Password (min 6 characters)'];
-D.a_who=['Ман кистам?','Кто я?','I am a…'];
-D.a_r_owner=['Соҳиби мағоза','Владелец магазина','Store owner'];
-D.a_r_wh=['Склад','Склад','Warehouse'];
-D.wh_nm=['Номи склад','Название склада','Warehouse name'];
-D.a_need=['Email ва паролро пур кунед','Заполните email и пароль','Enter email and password'];
-D.a_need_org=['Номро нависед','Введите название','Enter a name'];
-D.a_bad=['Email ё парол нодуруст аст','Неверный email или пароль','Wrong email or password'];
-D.a_exists=['Ин email аллакай сабт шудааст','Этот email уже зарегистрирован','This email is already registered'];
-D.a_short=['Парол хеле кӯтоҳ аст','Пароль слишком короткий','Password is too short'];
-D.a_confirm=['Ба email-и шумо нома фиристода шуд. Онро тасдиқ кунед ва баъд ворид шавед.','Письмо отправлено на ваш email. Подтвердите его и войдите.','We sent a message to your email. Confirm it, then sign in.'];
-D.offline=['Пайвастшавӣ ба сервер нашуд. Интернетро санҷед.','Нет связи с сервером. Проверьте интернет.','Cannot reach the server. Check your internet.'];
-D.loading=['Боргирӣ…','Загрузка…','Loading…'];
-D.retry=['Аз нав кӯшиш кардан','Повторить','Try again'];
-D.err=['Хатогӣ: {0}','Ошибка: {0}','Error: {0}'];
-D.wh_pick=['Склад','Склад','Warehouse'];
-D.no_wh=['Ҳоло склад сабт нашудааст. Склад бояд аввал сабти ном кунад.','Складов пока нет. Склад должен сначала зарегистрироваться.','No warehouses yet. A warehouse must sign up first.'];
-D.wh_note=['Нарх аз нархномаи склади интихобшуда.','Цены из прайса выбранного склада.','Prices come from the selected warehouse.'];
-D.pay_rej=['рад шуд','отклонён','rejected'];
-D.pm_h=['Роҳҳои пардохт','Способы оплаты','Payment methods'];
-D.pm_none=['Роҳи пардохт ҳоло илова нашудааст. Бо админ тамос гиред.','Способ оплаты пока не добавлен. Свяжитесь с админом.','No payment method yet. Please contact the admin.'];
-D.pm_copy=['Нусха','Копировать','Copy'];
-D.pm_copied=['Нусха шуд','Скопировано','Copied'];
-D.pm_name=['Ном (масалан DC Wallet)','Название (например DC Wallet)','Name (e.g. DC Wallet)'];
-D.pm_num=['Рақами ҳисоб ё телефон','Номер счёта или телефона','Account or phone number'];
-D.pm_holder=['Номи соҳиб','Имя владельца','Account holder'];
-D.pm_add=['Илова кардан','Добавить','Add'];
-D.pm_del=['Нест кардан','Удалить','Delete'];
-D.pm_saved=['Нигоҳ дошта шуд','Сохранено','Saved'];
-D.pm_need=['Ном ва рақамро нависед','Введите название и номер','Enter name and number'];
-D.pay_p2=['Ба яке аз ҳисобҳои зер {0} сомонӣ гузарон ва рамзи гузаронишро дар поён нависед. Админ дар муддати кӯтоҳ тасдиқ мекунад.','Переведи {0} сомони на один из счетов ниже и впиши код перевода. Админ скоро подтвердит.','Send {0} TJS to one of the accounts below and enter the transfer code. The admin confirms shortly.'];
-D.pick_wh_first=['Аввал склад интихоб кунед','Сначала выберите склад','Choose a warehouse first'];
+function T(k,tg,ru,en){D[k]=[tg,ru,en]}
+/* ---- v3 translations ---- */
+T('a_signin','Ворид шудан','Войти','Sign in');
+T('a_signup','Сабти ном','Регистрация','Sign up');
+T('a_email','Email','Email','Email');
+T('a_pass','Парол (камаш 6 аломат)','Пароль (минимум 6 символов)','Password (min 6 characters)');
+T('a_who','Ман кистам?','Кто я?','I am a…');
+T('a_r_owner','Соҳиби мағоза','Владелец магазина','Store owner');
+T('a_r_wh','Склад','Склад','Warehouse');
+T('wh_nm','Номи склад','Название склада','Warehouse name');
+T('a_need','Email ва паролро пур кунед','Заполните email и пароль','Enter email and password');
+T('a_need_org','Номро нависед','Введите название','Enter a name');
+T('a_bad','Email ё парол нодуруст аст','Неверный email или пароль','Wrong email or password');
+T('a_exists','Ин email аллакай сабт шудааст','Этот email уже зарегистрирован','This email is already registered');
+T('a_short','Парол хеле кӯтоҳ аст','Пароль слишком короткий','Password is too short');
+T('a_confirm','Ба email-и шумо нома фиристода шуд. Онро тасдиқ кунед ва баъд ворид шавед.','Письмо отправлено на ваш email. Подтвердите его и войдите.','We sent a message to your email. Confirm it, then sign in.');
+T('offline','Пайвастшавӣ ба сервер нашуд. Интернетро санҷед.','Нет связи с сервером. Проверьте интернет.','Cannot reach the server. Check your internet.');
+T('loading','Боргирӣ…','Загрузка…','Loading…');
+T('retry','Аз нав кӯшиш кардан','Повторить','Try again');
+T('err','Хатогӣ: {0}','Ошибка: {0}','Error: {0}');
+T('wh_pick','Склад','Склад','Warehouse');
+T('wh_choose','— Склад интихоб кунед —','— Выберите склад —','— Choose a warehouse —');
+T('no_wh','Ҳоло склад сабт нашудааст. Склад бояд аввал сабти ном кунад ва аз админ тасдиқ гирад.','Складов пока нет. Склад должен зарегистрироваться и получить подтверждение админа.','No warehouses yet. A warehouse must sign up and be approved by the admin.');
+T('pick_wh_first','Аввал склад интихоб кунед','Сначала выберите склад','Choose a warehouse first');
+T('sent_to','Дархост ба склади «{0}» фиристода шуд','Заявка отправлена на склад «{0}»','Order sent to warehouse “{0}”');
+T('my_wh','Склади шумо: {0}','Ваш склад: {0}','Your warehouse: {0}');
+T('pay_rej','рад шуд','отклонён','rejected');
+T('s1','Фиристода шуд','Отправлена','Sent');
+T('s2','Склад қабул кард','Склад принял','Accepted');
+T('s3','Дар роҳ','В пути','On the way');
+T('s4','Расонида шуд','Доставлена','Delivered');
+T('s5','Мағоза гирифт','Магазин принял','Received');
+T('s6','Пардохт шуд','Оплачена','Paid');
+T('t_ledger','Дафтар','Долги','Ledger');
+T('t_goods','Мол','Товары','Goods');
+T('t_clients','Мағозаҳо','Магазины','Stores');
+T('t_whs','Складҳо','Склады','Warehouses');
+/* receiving */
+T('rc_h','Қабули мол','Приёмка товара','Receiving goods');
+T('rc_d','Ҳар молро вақте гирифтӣ, тик кун.','Отмечай каждый товар, когда получил.','Tick each item when you receive it.');
+T('rc_full','Ҳама расид','Всё получено','All received');
+T('rc_part','Кам расид','Получено меньше','Received less');
+T('rc_none','Нарасид','Не получено','Not received');
+T('rc_howmany','Чандто расид? (аз {0})','Сколько получено? (из {0})','How many received? (of {0})');
+T('rc_ok','Тасдиқ','Подтвердить','Confirm');
+T('rc_done_list','Коркардашуда: {0} аз {1}','Обработано: {0} из {1}','Processed: {0} of {1}');
+T('rc_undo','Бозгашт','Отменить','Undo');
+T('rc_total','Ҳисоби охирин: {0} (аз {1})','Итого к оплате: {0} (из {1})','Final amount: {0} (of {1})');
+T('rc_finish','Қабулро анҷом додан','Завершить приёмку','Finish receiving');
+T('rc_wait','Мағоза мол қабул мекунад: {0}/{1}','Магазин принимает товар: {0}/{1}','Store is receiving: {0}/{1}');
+T('rc_got','расид {0} аз {1}','получено {0} из {1}','got {0} of {1}');
+T('rc_need_all','Аввал ҳамаи молҳоро тик кунед','Сначала отметьте все товары','Process all items first');
+T('rc_bad','Миқдори дуруст нависед','Введите корректное количество','Enter a valid quantity');
+/* debts & payments */
+T('d_h','Дафтар','Долги','Ledger');
+T('d_total','Қарзи умумӣ','Общий долг','Total debt');
+T('d_none','Қарз нест 🎉','Долгов нет 🎉','No debt 🎉');
+T('d_by_wh','Аз рӯи склад','По складам','By warehouse');
+T('d_unpaid','Дархостҳои пардохтнашуда','Неоплаченные заявки','Unpaid orders');
+T('pay_final','Ҳисоби охирин','Итоговая сумма','Final amount');
+T('pay_paid2','Пардохтшуда','Оплачено','Paid');
+T('pay_due2','Боқӣ (қарз)','Остаток (долг)','Remaining (debt)');
+T('d_pay_full','Пурра додам ({0})','Оплатить полностью ({0})','Pay in full ({0})');
+T('d_pay_part','Қисман: маблағ','Частично: сумма','Partial: amount');
+T('d_pay_btn','Додам','Оплатил','I paid');
+T('d_pending','интизори тасдиқи склад','ждёт подтверждения склада','waiting for warehouse');
+T('d_confirmed','тасдиқ шуд','подтверждено','confirmed');
+T('d_confirm','Тасдиқ','Подтвердить','Confirm');
+T('d_reject','Рад','Отклонить','Reject');
+T('d_got_money','Пул гирифтам','Получил деньги','Money received');
+T('d_amount','Маблағ (сомонӣ)','Сумма (сомони)','Amount (TJS)');
+T('d_added','Сабт шуд','Записано','Recorded');
+T('d_bad_amount','Маблағи дуруст нависед','Введите корректную сумму','Enter a valid amount');
+T('d_covered','Маблағи интизор ҳамаро фаро мегирад','Ожидающие платежи уже покрывают долг','Pending payments already cover the debt');
+T('d_cancel','Бекор','Отменить','Cancel');
+/* price history & discounts */
+T('ph_up','нарх боло рафт: {0} → {1}','цена выросла: {0} → {1}','price up: {0} → {1}');
+T('ph_down','нарх паст рафт: {0} → {1}','цена снизилась: {0} → {1}','price down: {0} → {1}');
+T('dsc_tag','тахфиф −{0}%','скидка −{0}%','discount −{0}%');
+/* goods (warehouse) */
+T('g_h','Молҳои склад','Товары склада','Warehouse goods');
+T('g_d','Молҳоятонро аз сифр илова кунед. Мағозадорон фақат ҳамин рӯйхатро мебинанд.','Добавьте свои товары с нуля. Магазины видят только этот список.','Add your goods from scratch. Stores see only this list.');
+T('g_add','Мол илова кардан','Добавить товар','Add a product');
+T('g_name','Номи мол','Название товара','Product name');
+T('g_price','Нарх (сомонӣ)','Цена (сомони)','Price (TJS)');
+T('g_stock','Захира (холӣ = ҳисоб намешавад)','Остаток (пусто = без учёта)','Stock (empty = not tracked)');
+T('g_empty','Ҳоло мол нест. Аввалин молро илова кунед.','Товаров пока нет. Добавьте первый.','No goods yet. Add the first one.');
+T('g_avail','Мавҷуд','В наличии','Available');
+T('g_out','Тамом шуд','Закончился','Sold out');
+T('g_saved','Нигоҳ дошта шуд','Сохранено','Saved');
+T('g_photo','Акс','Фото','Photo');
+T('g_need','Ном ва нархи дурустро нависед','Введите название и корректную цену','Enter a name and a valid price');
+T('g_stock_l','Мавҷуд: {0}','В наличии: {0}','In stock: {0}');
+T('g_no_goods_wh','Ин склад ҳоло мол надорад.','У этого склада пока нет товаров.','This warehouse has no goods yet.');
+T('g_pending','Склади шумо ҳанӯз аз тарафи админ тасдиқ нашудааст. То тасдиқ мағозаҳо онро намебинанд.','Ваш склад ещё не подтверждён админом. До подтверждения магазины его не видят.','Your warehouse is not approved by the admin yet. Stores cannot see it until then.');
+T('g_unavail','Тамом шуд','Нет в наличии','Out of stock');
+T('g_low','Танҳо {0} мондааст','Осталось только {0}','Only {0} left');
+T('g_over','Аз захира зиёд аст','Больше остатка','More than in stock');
+T('g_unit','Воҳид','Единица','Unit');
+T('no_stock_err','Захираи склад кофӣ нест','Недостаточно остатка на складе','Not enough stock');
+T('unit_off','Мол дигар мавҷуд нест','Товар больше недоступен','The product is no longer available');
+/* stores tab (warehouse) */
+T('c_h','Мағозаҳои ман','Мои магазины','My stores');
+T('c_none','Ҳоло мағоза дархост накардааст.','Пока нет заявок от магазинов.','No store has ordered yet.');
+T('c_disc','Тахфиф барои ин мағоза, %','Скидка для этого магазина, %','Discount for this store, %');
+T('c_debt','Қарз: {0}','Долг: {0}','Debt: {0}');
+T('c_orders','Дархост: {0}','Заявок: {0}','Orders: {0}');
+T('c_disc_ok','Тахфиф нигоҳ дошта шуд','Скидка сохранена','Discount saved');
+T('c_disc_bad','Тахфиф аз 0 то 90 бошад','Скидка от 0 до 90','Discount must be 0 to 90');
+/* report (warehouse) */
+T('w_income','Пули гирифташуда','Получено денег','Money received');
+T('w_debts','Қарзҳои мағозаҳо','Долги магазинов','Store debts');
+T('w_week','Фурӯши ҳафта','Продажи за неделю','Sales this week');
+T('w_best','Мағозаҳои беҳтарин','Лучшие магазины','Best stores');
+T('w_rating','Баҳои склад','Рейтинг склада','Warehouse rating');
+T('w_no_rating','Ҳоло баҳо нест','Оценок пока нет','No ratings yet');
+/* rating */
+T('rt_h','Складро баҳо деҳ','Оцените склад','Rate the warehouse');
+T('rt_thanks','Ташаккур барои баҳо!','Спасибо за оценку!','Thanks for rating!');
+T('rt_yours','Баҳои шумо: {0}★','Ваша оценка: {0}★','Your rating: {0}★');
+/* subscription banners */
+T('sb_warn','Обуна баъд аз {0} рӯз тамом мешавад. Дароз кунед!','Подписка закончится через {0} дн. Продлите!','Your plan ends in {0} days. Renew it!');
+T('sb_today','Обуна имрӯз тамом мешавад!','Подписка заканчивается сегодня!','Your plan ends today!');
+T('sb_expired','Обуна тамом шудааст. Дароз кунед, то дархост фиристед.','Подписка закончилась. Продлите, чтобы отправлять заявки.','Your plan has expired. Renew it to send orders.');
+/* admin */
+T('a_stores_n','Мағозаҳо','Магазины','Stores');
+T('a_whs_n','Складҳо','Склады','Warehouses');
+T('a_del','Нест кардан','Удалить','Delete');
+T('a_del_q','Нест кунем? Ҳисоб ва ҳамаи маълумоти он нест мешавад.','Удалить? Аккаунт и все его данные будут удалены.','Delete? The account and all its data will be removed.');
+T('a_del_yes','Ҳа, нест кун','Да, удалить','Yes, delete');
+T('a_del_no','Не','Нет','No');
+T('a_deleted','Нест шуд','Удалено','Deleted');
+T('a_approve','Тасдиқ','Подтвердить','Approve');
+T('a_wh_pending','Интизори тасдиқ','Ожидают подтверждения','Waiting for approval');
+T('a_wh_ok','Склад тасдиқ шуд','Склад подтверждён','Warehouse approved');
+T('a_wh_none','Склад нест','Складов нет','No warehouses');
+T('a_st_none','Мағоза нест','Магазинов нет','No stores');
+T('a_reg','Сабт: {0}','Рег.: {0}','Registered: {0}');
+T('a_verified','тасдиқшуда','подтверждён','approved');
+T('a_rating','★ {0} ({1})','★ {0} ({1})','★ {0} ({1})');
+/* payment methods (admin) */
+T('pm_h','Роҳҳои пардохт','Способы оплаты','Payment methods');
+T('pm_none','Роҳи пардохт ҳоло илова нашудааст. Бо админ тамос гиред.','Способ оплаты пока не добавлен. Свяжитесь с админом.','No payment method yet. Please contact the admin.');
+T('pm_copy','Нусха','Копировать','Copy');
+T('pm_copied','Нусха шуд','Скопировано','Copied');
+T('pm_name','Ном (масалан DC Wallet)','Название (например DC Wallet)','Name (e.g. DC Wallet)');
+T('pm_num','Рақами ҳисоб ё телефон','Номер счёта или телефона','Account or phone number');
+T('pm_holder','Номи соҳиб','Имя владельца','Account holder');
+T('pm_add','Илова кардан','Добавить','Add');
+T('pm_del','Нест кардан','Удалить','Delete');
+T('pm_saved','Нигоҳ дошта шуд','Сохранено','Saved');
+T('pm_need','Ном ва рақамро нависед','Введите название и номер','Enter name and number');
+T('preview_hint','Ин саҳифа дар пешнамоиши дохили чат кушода шудааст ва он ба интернет иҷозат намедиҳад. Барнома вайрон нест. Онро дар Chrome кушоед: {0}','Эта страница открыта во встроенном просмотре чата, а он не пускает в интернет. Приложение не сломано. Откройте его в Chrome: {0}','This page is open in the chat’s built-in preview, which blocks internet access. The app is not broken. Open it in Chrome: {0}');
+T('pay_p2','Ба яке аз ҳисобҳои зер {0} сомонӣ гузарон ва рамзи гузаронишро дар поён нависед. Админ дар муддати кӯтоҳ тасдиқ мекунад.','Переведи {0} сомони на один из счетов ниже и впиши код перевода. Админ скоро подтвердит.','Send {0} TJS to one of the accounts below and enter the transfer code. The admin confirms shortly.');
 
 var P={lang:'tg',design:'v2',read:{},wh:{}};
 try{var sp=JSON.parse(localStorage.getItem(PREF)||'null');if(sp)for(var k0 in sp)P[k0]=sp[k0]}catch(e){}
 if(!P.read)P.read={};if(!P.wh)P.wh={};
 function saveP(){try{localStorage.setItem(PREF,JSON.stringify(P))}catch(e){}}
-function LK(){return P.lang}
 function li(){var i=LANGS.indexOf(P.lang);return i<0?0:i}
 function t(k){var v=D[k],s=v?v[li()]:k;for(var i=1;i<arguments.length;i++)s=s.replace('{'+(i-1)+'}',arguments[i]);return s}
 function N(o){if(o==null)return '';return typeof o==='string'?o:(o[P.lang]||o.tg||o.ru||o.en||'')}
 var TGOK=false;try{TGOK=Intl.DateTimeFormat.supportedLocalesOf(['tg']).length>0}catch(e){}
 function locale(){return P.lang==='en'?'en-GB':(P.lang==='tg'&&TGOK?'tg':'ru-RU')}
-function fmt(n){return (Math.round(n*100)/100).toLocaleString(locale())}
+function r2(x){return Math.round(x*100)/100}
+function fmt(n){return r2(n).toLocaleString(locale())}
 function money(n){return fmt(n)+' '+t('cur')}
 function dateS(ts){return new Date(ts).toLocaleDateString(locale())}
 function dur(ms){var m=Math.max(1,Math.round(ms/MIN));return m<60?m+' '+t('min'):Math.floor(m/60)+' '+t('hr')+' '+(m%60)+' '+t('min')}
 
 /* ================= state ================= */
 var sb=null,me=null,phase='boot',fatalMsg='';
-var DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[],pay:[]};
+function emptyDB(){return {stores:[],warehouses:[],catalog:{},hist:{},disc:{},requests:[],payq:{},ratings:{},chats:{},payments:[],pay:[],roles:{}}}
+var DB=emptyDB();
 var authMode='in',authRole='owner',draft={},walk={},lastErr='';
 var tab='home',lastTab=null,openReq=null,chatReq=null,Q='',busy=false,chan=null,pendingRender=false,rt=null;
+var recvEdit=null,delAsk=null;
 
 function ms(x){return x?Date.parse(x):null}
-function mapStore(x){return {id:x.id,name:x.name,addr:x.address,subEnd:ms(x.sub_end)}}
-function mapWh(x){return {id:x.id,name:x.name,addr:x.address}}
-function mapReq(x){return {id:x.id,storeId:x.store_id,wh:x.warehouse_id,created:ms(x.created_at),status:x.status,items:x.items||[],accTs:ms(x.acc_ts),onTs:ms(x.on_ts),delTs:ms(x.del_ts),paidTs:ms(x.paid_ts)}}
-function payList(rows){var x=rows.filter(function(r){return r.key==='payment_methods'})[0];return x&&Array.isArray(x.value)?x.value:[]}
-function methodsHtml(adm){
-  if(!DB.pay.length)return '<div class="tag bad gap">'+t('pm_none')+'</div>';
-  return DB.pay.map(function(m,i){
-    return '<div class="card tight gap"><div class="row sp"><div class="grow"><div class="gold">'+esc(m.name)+'</div><div style="font-size:18px;letter-spacing:.5px">'+esc(m.number)+'</div>'+(m.holder?'<div class="xs mut">'+esc(m.holder)+'</div>':'')+'</div>'+
-    '<div class="row" style="flex-direction:column;align-items:stretch"><button class="btn sm ghost" data-a="copy" data-n="'+esc(m.number)+'">'+t('pm_copy')+'</button>'+(adm?'<button class="btn sm ghost" data-a="pmdel" data-i="'+i+'">'+t('pm_del')+'</button>':'')+'</div></div></div>';
-  }).join('');
-}
+function num(x){return x==null?null:Number(x)}
+function mapStore(x){return {id:x.id,ownerId:x.owner_id,name:x.name,addr:x.address,subEnd:ms(x.sub_end),created:ms(x.created_at)}}
+function mapWh(x){return {id:x.id,ownerId:x.owner_id,name:x.name,addr:x.address,approved:!!x.approved,rating:Number(x.rating_avg||0),ratingCount:Number(x.rating_count||0),created:ms(x.created_at)}}
+function mapProd(x){return {id:x.id,whId:x.warehouse_id,name:x.name,unit:x.unit,price:Number(x.price),stock:num(x.stock),available:!!x.available,photo:x.photo_path||''}}
+function mapReq(x){return {id:x.id,storeId:x.store_id,wh:x.warehouse_id,created:ms(x.created_at),status:x.status,items:x.items||[],recv:x.recv||{},finalTotal:num(x.final_total),paidTotal:Number(x.paid_total||0),
+  accTs:ms(x.acc_ts),onTs:ms(x.on_ts),delTs:ms(x.del_ts),recvTs:ms(x.recv_ts),paidTs:ms(x.paid_ts)}}
 function mapPay(x){return {id:x.id,storeId:x.store_id,code:x.code,status:x.status,ts:ms(x.created_at)}}
+function payList(rows){var x=rows.filter(function(r){return r.key==='payment_methods'})[0];return x&&Array.isArray(x.value)?x.value:[]}
 function store(id){return DB.stores.filter(function(s){return s.id===id})[0]||{id:id,name:'—',addr:'',subEnd:0}}
+function whById(id){return DB.warehouses.filter(function(w){return w.id===id})[0]}
 function myStore(){return DB.stores.filter(function(s){return s.id===me.storeId})[0]}
+function myWhObj(){return DB.warehouses.filter(function(w){return w.id===me.whId})[0]}
 function active(st){return st.subEnd>Date.now()}
-function nkey(n){return typeof n==='string'?n:(n.tg||n.ru||n.en||'')}
-function reqTotal(r){return r.items.reduce(function(a,i){return a+i.qty*(i.price||0)},0)}
-function reqQty(r){return r.items.reduce(function(a,i){return a+Number(i.qty)},0)}
 function R(id){return DB.requests.filter(function(x){return x.id===id})[0]}
-function selWh(){var id=P.wh[me.id];if(id&&DB.warehouses.some(function(w){return w.id===id}))return id;return DB.warehouses[0]?DB.warehouses[0].id:null}
-function priceOf(p){var m=DB.prices[selWh()]||{};return m[nkey(p.name)]||0}
+function reqTotal(r){return r2(r.items.reduce(function(a,i){return a+Number(i.qty)*(i.price||0)},0))}
+function reqQty(r){return r.items.reduce(function(a,i){return a+Number(i.qty)},0)}
+function dueOf(r){return r.status==='received'?r2(Math.max(0,(r.finalTotal||0)-r.paidTotal)):0}
+function pendingOf(r){return r2((DB.payq[r.id]||[]).filter(function(p){return !p.confirmed}).reduce(function(a,p){return a+p.amount},0))}
+function worth(r){return r.status==='received'||r.status==='paid'?(r.finalTotal||0):reqTotal(r)}
+function selWh(){
+  var id=P.wh[me.id];
+  if(id&&DB.warehouses.some(function(w){return w.id===id}))return id;
+  return DB.warehouses.length===1?DB.warehouses[0].id:null;
+}
+function catOf(wid){return (wid&&DB.catalog[wid])||[]}
+function discOf(wid){return Number(DB.disc[wid]||0)}
+function effPrice(p,d){return r2(p.price*(100-d)/100)}
+function avail(p){return p.available&&(p.stock===null||p.stock>0)}
 function ws(p){return walk[p.id]||(walk[p.id]={out:false,qty:1})}
-var STATUS=['new','accepted','onway','delivered','paid'];
-function timeline(r){var idx=STATUS.indexOf(r.status);return '<div class="tl">'+[1,2,3,4,5].map(function(n,i){return '<div class="'+(i<=idx?'d':'')+'">'+t('s'+n)+'</div>'}).join('')+'</div>'}
+function histOf(p){var h=DB.hist[p.id]||[];if(h.length<2)return null;var a=h[h.length-2],b=h[h.length-1];return a.price!==b.price?{from:a.price,to:b.price}:null}
+function photoUrl(p){return p.photo?SB_URL+'/storage/v1/object/public/product-photos/'+p.photo:''}
+var STATUS=['new','accepted','onway','delivered','received','paid'];
+function timeline(r){var idx=STATUS.indexOf(r.status);return '<div class="tl">'+[1,2,3,4,5,6].map(function(n,i){return '<div class="'+(i<=idx?'d':'')+'">'+t('s'+n)+'</div>'}).join('')+'</div>'}
 function itemsText(r){return r.items.map(function(i){return esc(N(i.name))+' '+i.qty+' '+t('u_'+i.unit)}).join(', ')}
-
-function defaultList(){
-  var d=function(tg,ru,en,cat,unit){return {name:{tg:tg,ru:ru,en:en},cat:cat,unit:unit}};
-  return [d('Шакар','Сахар','Sugar','food','kg'),d('Равғани рӯян','Подсолнечное масло','Sunflower oil','food','l'),d('Орд','Мука','Flour','food','kg'),
-    d('Биринҷ','Рис','Rice','food','kg'),d('Макарон','Макароны','Pasta','food','pack'),d('Намак','Соль','Salt','food','pack'),d('Тухм','Яйца','Eggs','food','pcs'),
-    d('Чой','Чай','Tea','drink','box'),d('Об 1.5 л','Вода 1.5 л','Water 1.5 L','drink','pcs'),d('Шир','Молоко','Milk','drink','l'),
-    d('Собун','Мыло','Soap','home','pcs'),d('Хамири дандон','Зубная паста','Toothpaste','home','pcs')];
-}
-function catalog(){
-  var m={},order=[];
-  function add(name,unit){var k=nkey(name);if(k&&!m[k]){m[k]={k:k,name:name,unit:unit||'pcs'};order.push(k)}}
-  defaultList().forEach(function(d){add(d.name,d.unit)});
-  DB.requests.forEach(function(r){r.items.forEach(function(i){add(i.name,i.unit)})});
-  var mine=DB.prices[me.whId]||{};Object.keys(mine).forEach(function(k){add(k,'pcs')});
-  return order.map(function(k){return m[k]});
-}
-function myPrices(){return DB.prices[me.whId]||{}}
-function missingPrices(){var pr=myPrices();return catalog().filter(function(c){return !(pr[c.k]>0)})}
+function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=Math.round(n)?'★':'☆';return s}
 
 /* ================= ui helpers ================= */
 var toastT;
@@ -442,11 +573,11 @@ function barsHtml(arr){
   var mx=Math.max.apply(null,arr.map(function(x){return x.v}).concat([1]));
   return '<div class="bars">'+arr.map(function(x){return '<div><i style="height:'+Math.max(3,Math.round(x.v/mx*78))+'px"></i>'+esc(x.n)+'</div>'}).join('')+'</div>';
 }
-function last7(list,tsKey){
+function last7(list,tsKey,valFn){
   var out=[];
   for(var d=6;d>=0;d--){
     var from=new Date();from.setHours(0,0,0,0);from=from.getTime()-d*DAY;
-    var sum=list.filter(function(r){return r[tsKey]>=from&&r[tsKey]<from+DAY}).reduce(function(a,r){return a+reqTotal(r)},0);
+    var sum=list.filter(function(r){return r[tsKey]>=from&&r[tsKey]<from+DAY}).reduce(function(a,r){return a+valFn(r)},0);
     out.push({n:new Date(from).toLocaleDateString(locale(),{weekday:'short'}),v:sum});
   }
   return out;
@@ -466,11 +597,22 @@ function unreadFor(reqId,role){
   return msgs.filter(function(m){return m.from!==role&&m.ts>rd}).length;
 }
 function unreadTotal(role,reqs){return reqs.reduce(function(a,r){return a+unreadFor(r.id,role)},0)}
+function askDelBtns(kind,id,label){
+  if(delAsk===kind+':'+id)return '<div class="tag bad gap" style="display:block;white-space:normal;border-radius:14px">'+t('a_del_q')+'</div><div class="row gap"><button class="btn sm grow" data-a="delyes" data-k="'+kind+'" data-id="'+id+'">'+t('a_del_yes')+'</button><button class="btn sm ghost grow" data-a="delno">'+t('a_del_no')+'</button></div>';
+  return '<button class="btn sm ghost full gap" data-a="delask" data-k="'+kind+'" data-id="'+id+'">'+(label||t('a_del'))+'</button>';
+}
+function methodsHtml(adm){
+  if(!DB.pay.length)return '<div class="tag bad gap">'+t('pm_none')+'</div>';
+  return DB.pay.map(function(m,i){
+    return '<div class="card tight gap"><div class="row sp"><div class="grow"><div class="gold">'+esc(m.name)+'</div><div style="font-size:18px;letter-spacing:.5px">'+esc(m.number)+'</div>'+(m.holder?'<div class="xs mut">'+esc(m.holder)+'</div>':'')+'</div>'+
+    '<div class="row" style="flex-direction:column;align-items:stretch"><button class="btn sm ghost" data-a="copy" data-n="'+esc(m.number)+'">'+t('pm_copy')+'</button>'+(adm?'<button class="btn sm ghost" data-a="pmdel" data-i="'+i+'">'+t('pm_del')+'</button>':'')+'</div></div></div>';
+  }).join('');
+}
 
 /* ================= auth views ================= */
 function langChips(){return '<div class="langs">'+LANGS.map(function(l){return '<button class="chip '+(P.lang===l?'on':'')+'" data-a="setlang" data-l="'+l+'">'+l.toUpperCase()+'</button>'}).join('')+'</div>'}
 function bootView(){return langChips()+'<div class="hero"><div class="logo">З</div><h1>Захира</h1><p>'+t('loading')+'</p></div>'}
-function fatalView(){return langChips()+'<div class="hero"><div class="logo">З</div><h1>Захира</h1><p>'+esc(fatalMsg||t('offline'))+'</p></div><button class="btn full" data-a="retry">'+t('retry')+'</button>'}
+function fatalView(){return langChips()+'<div class="hero"><div class="logo">З</div><h1>Захира</h1><p>'+esc(inPreview()?t('preview_hint',SITE):(fatalMsg||t('offline')))+'</p></div><button class="btn full" data-a="retry">'+t('retry')+'</button>'}
 function authView(){
   var up=authMode==='up';
   return langChips()+'<div class="hero"><div class="logo">З</div><h1>Захира</h1><p>'+t('tagline')+'</p></div>'+
@@ -487,7 +629,7 @@ function authView(){
 function chatView(){
   var r=R(chatReq),role=me.role,msgs=DB.chats[chatReq]||[];
   if(!r)return '';
-  var other=role==='owner'?esc(N((DB.warehouses.filter(function(w){return w.id===r.wh})[0]||{}).name)||t('wh_name')):esc(N(store(r.storeId).name));
+  var other=role==='owner'?esc(N((whById(r.wh)||{}).name)||t('wh_name')):esc(N(store(r.storeId).name));
   return '<button class="chip back" data-a="chatclose">'+t('back')+'</button><h2>'+t('chat')+': '+other+'</h2>'+
   '<div class="msgs">'+(msgs.length?msgs.map(function(m){
     return '<div class="msg '+(m.from===role?'me':'he')+'">'+esc(m.text)+'<small>'+new Date(m.ts).toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'})+'</small></div>';
@@ -496,17 +638,92 @@ function chatView(){
 }
 
 /* ================= owner ================= */
+function subBanner(st){
+  if(!active(st))return '<div class="banner" data-a="tab" data-t="sub" role="button" tabindex="0">'+t('sb_expired')+'</div>';
+  var left=st.subEnd-Date.now();
+  if(left<DAY)return '<div class="banner warn" data-a="tab" data-t="sub" role="button" tabindex="0">'+t('sb_today')+'</div>';
+  var d=Math.ceil(left/DAY);
+  if(d<=3)return '<div class="banner warn" data-a="tab" data-t="sub" role="button" tabindex="0">'+t('sb_warn',d)+'</div>';
+  return '';
+}
 function whSelect(){
   if(!DB.warehouses.length)return '<div class="card tight"><div class="sm mut">'+t('no_wh')+'</div></div>';
   var cur=selWh();
-  return '<div class="card tight"><div class="mut sm" style="margin-bottom:6px">'+t('wh_pick')+'</div><select id="whsel">'+DB.warehouses.map(function(w){return '<option value="'+esc(w.id)+'"'+(w.id===cur?' selected':'')+'>'+esc(N(w.name))+(w.addr?' — '+esc(N(w.addr)):'')+'</option>'}).join('')+'</select><div class="xs mut" style="margin-top:6px">'+t('wh_note')+'</div></div>';
+  return '<div class="card tight"><div class="mut sm" style="margin-bottom:6px">'+t('wh_pick')+'</div><select id="whsel"'+(cur?'':' style="border-color:#E5806F"')+'>'+(cur?'':'<option value="" selected>'+t('wh_choose')+'</option>')+DB.warehouses.map(function(w){
+    return '<option value="'+esc(w.id)+'"'+(w.id===cur?' selected':'')+'>'+esc(N(w.name))+(w.addr?' — '+esc(N(w.addr)):'')+(w.ratingCount?' · ★'+w.rating.toFixed(1):'')+'</option>';
+  }).join('')+'</select></div>';
+}
+function walkRow(p,d){
+  var w=ws(p),ok=avail(p),eff=effPrice(p,d),h=histOf(p),img=photoUrl(p);
+  var tags='';
+  if(d>0)tags+=' <span class="tag ok">'+t('dsc_tag',fmt(d))+'</span>';
+  if(!ok)tags+=' <span class="tag bad">'+t('g_unavail')+'</span>';
+  else if(p.stock!==null&&p.stock<=5)tags+=' <span class="tag bad">'+t('g_low',fmt(p.stock))+'</span>';
+  else if(p.stock!==null)tags+=' <span class="tag">'+t('g_stock_l',fmt(p.stock))+'</span>';
+  var hist=h?'<div class="xs '+(h.to>h.from?'up':'down')+'">'+(h.to>h.from?'▲ ':'▼ ')+(h.to>h.from?t('ph_up',fmt(h.from),fmt(h.to)):t('ph_down',fmt(h.from),fmt(h.to)))+'</div>':'';
+  return '<div class="item '+(w.out&&ok?'out':'')+(ok?'':' dis')+'"><div class="row grow" data-a="out" data-id="'+p.id+'" role="button" tabindex="0"><div class="tick">✓</div>'+
+    '<div class="thumb">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'🛒')+'</div>'+
+    '<div class="grow"><div class="nm">'+esc(p.name)+'</div><div class="xs mut">'+(d>0?'<span class="strike">'+fmt(p.price)+'</span> ':'')+fmt(eff)+' '+t('cur')+' / '+t('u_'+p.unit)+tags+'</div>'+hist+'</div></div>'+
+    '<div class="step"><button data-a="dec" data-id="'+p.id+'" aria-label="−">−</button><b>'+w.qty+'</b><button data-a="inc" data-id="'+p.id+'" aria-label="+">+</button><span class="xs mut">'+t('u_'+p.unit)+'</span></div></div>';
+}
+function recvBlock(r){
+  var n=r.items.length,keys=Object.keys(r.recv),done=keys.length,html='<div class="card tight gap"><h3>'+t('rc_h')+'</h3><div class="mut sm">'+t('rc_d')+'</div>';
+  r.items.forEach(function(it,i){
+    if(r.recv[i]!==undefined)return;
+    var key='data-id="'+r.id+'" data-i="'+i+'"';
+    html+='<div class="rc"><div class="grow"><div class="gold">'+esc(N(it.name))+'</div><div class="xs mut">'+it.qty+' '+t('u_'+it.unit)+' · '+money(it.price*it.qty)+'</div></div>';
+    if(recvEdit&&recvEdit.id===r.id&&recvEdit.i===i){
+      html+='<div class="row"><input id="rc-q" type="number" inputmode="decimal" min="0" max="'+it.qty+'" step="any" placeholder="'+t('rc_howmany',it.qty)+'"><button class="btn sm" data-a="rcok" '+key+'>'+t('rc_ok')+'</button></div>';
+    }else{
+      html+='<div class="rcb"><button class="btn sm" data-a="rcfull" '+key+'>✓ '+t('rc_full')+'</button><button class="btn sm ghost" data-a="rcpart" '+key+'>'+t('rc_part')+'</button><button class="btn sm ghost" data-a="rcnone" '+key+'>'+t('rc_none')+'</button></div>';
+    }
+    html+='</div>';
+  });
+  html+='<div class="sm mut gap">'+t('rc_done_list',done,n)+'</div>';
+  r.items.forEach(function(it,i){
+    if(r.recv[i]===undefined)return;
+    html+='<div class="row sp sm" style="padding:4px 0"><span class="grow">✓ '+esc(N(it.name))+' <span class="mut">'+t('rc_got',Number(r.recv[i]),it.qty)+'</span></span><button class="chip" data-a="rcundo" data-id="'+r.id+'" data-i="'+i+'">'+t('rc_undo')+'</button></div>';
+  });
+  if(done===n){
+    var tot=r2(r.items.reduce(function(a,it,i){return a+it.price*Number(r.recv[i])},0));
+    html+='<div class="card tight gap"><div class="gold">'+t('rc_total',money(tot),money(reqTotal(r)))+'</div><button class="btn full gap" data-a="rcfinish" data-id="'+r.id+'">'+t('rc_finish')+'</button></div>';
+  }
+  return html+'</div>';
+}
+function payLines(r){
+  var pays=DB.payq[r.id]||[];
+  return '<div class="card tight gap"><div class="row sp sm"><span class="mut">'+t('pay_final')+'</span><b class="gold">'+money(r.finalTotal||0)+'</b></div>'+
+  '<div class="row sp sm"><span class="mut">'+t('pay_paid2')+'</span><b>'+money(r.paidTotal)+'</b></div>'+
+  '<div class="row sp sm"><span class="mut">'+t('pay_due2')+'</span><b class="'+(dueOf(r)>0?'up':'down')+'">'+money(dueOf(r))+'</b></div>'+
+  pays.map(function(p){
+    return '<div class="row sp xs" style="padding-top:6px"><span>'+money(p.amount)+' · '+(p.by==='wh'?t('wh_name'):t('who_owner'))+' · '+dateS(p.ts)+'</span><span class="tag '+(p.confirmed?'ok':'')+'">'+(p.confirmed?t('d_confirmed'):t('d_pending'))+'</span></div>';
+  }).join('')+'</div>';
+}
+function ownerPayControls(r){
+  var due=dueOf(r),free=r2(due-pendingOf(r)),pays=DB.payq[r.id]||[];
+  if(r.status!=='received')return '';
+  var html='';
+  pays.filter(function(p){return !p.confirmed}).forEach(function(p){
+    html+='<div class="row sp sm gap"><span>'+money(p.amount)+' · '+t('d_pending')+'</span><button class="chip" data-a="paydel" data-id="'+p.id+'">'+t('d_cancel')+'</button></div>';
+  });
+  if(free>0.004){
+    html+='<button class="btn full gap" data-a="payfull" data-id="'+r.id+'">'+t('d_pay_full',money(free))+'</button>'+
+    '<div class="row gap"><input id="pp-'+r.id+'" type="number" inputmode="decimal" min="0" step="any" placeholder="'+t('d_pay_part')+'"><button class="btn sm" data-a="paypart" data-id="'+r.id+'">'+t('d_pay_btn')+'</button></div>';
+  }else html+='<div class="tag gap" style="display:block;white-space:normal;border-radius:14px">'+t('d_covered')+'</div>';
+  return html;
+}
+function rateBlock(r){
+  if(r.status!=='received'&&r.status!=='paid')return '';
+  var s=DB.ratings[r.id];
+  if(s)return '<div class="sm gold gap">'+t('rt_yours',s)+'</div>';
+  var w=whById(r.wh);
+  return '<div class="card tight gap"><div class="mut sm">'+t('rt_h')+(w?': '+esc(N(w.name)):'')+'</div><div class="stars">'+[1,2,3,4,5].map(function(n){return '<button data-a="rate" data-id="'+r.id+'" data-s="'+n+'" aria-label="'+n+'">★</button>'}).join('')+'</div></div>';
 }
 function owner(){
   var st=myStore();
   if(!st)return '<div class="empty"><div class="ic">!</div>'+t('offline')+'</div>';
-  var pl=DB.products,outN=pl.filter(function(p){return ws(p).out}).length;
   var mine=DB.requests.slice().sort(function(a,b){return b.created-a.created});
-  var html='',unread=unreadTotal('owner',mine);
+  var html='',unread=unreadTotal('owner',mine),debt=mine.filter(function(r){return dueOf(r)>0}).length;
   if(tab==='home'){
     var left=Math.ceil((st.subEnd-Date.now())/DAY),act=active(st),lastReq=mine[0];
     html+='<h2>'+esc(N(st.name))+'</h2>'+
@@ -515,61 +732,60 @@ function owner(){
     '<span class="tag '+(act?'ok':'bad')+'">'+(act?t('active'):t('inactive'))+'</span></div>'+
     (act?'':'<p class="sm mut gap">'+t('sub_lock')+'</p><button class="btn full gap" data-a="tab" data-t="sub">'+t('sub_extend')+'</button>')+'</div>'+
     '<div class="grid2"><div class="card"><div class="mut sm">'+t('open_n')+'</div><div class="big">'+mine.filter(function(r){return r.status!=='paid'}).length+'</div></div>'+
-    '<div class="card"><div class="mut sm">'+t('week_n')+'</div><div class="big">'+mine.filter(function(r){return r.status==='paid'&&r.paidTs&&Date.now()-r.paidTs<7*DAY}).length+'</div></div></div>'+
+    '<div class="card"><div class="mut sm">'+t('d_total')+'</div><div class="big" style="font-size:24px">'+fmt(mine.reduce(function(a,r){return a+dueOf(r)},0))+'</div></div></div>'+
     (lastReq?'<div class="card gap"><div class="row sp"><div><h3>'+t('repeat_t')+'</h3><div class="mut sm">'+t('repeat_d',lastReq.items.length)+'</div></div><button class="btn sm" data-a="repeat" data-id="'+lastReq.id+'">↻</button></div></div>':'');
   }
   if(tab==='walk'){
-    var q=Q.trim().toLowerCase();
-    var shown=pl.filter(function(p){return !q||['tg','ru','en'].some(function(l){return (p.name[l]||'').toLowerCase().indexOf(q)>=0})});
-    var cats=[];shown.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+    var wid=selWh(),cat=catOf(wid),d=wid?discOf(wid):0,q=Q.trim().toLowerCase();
+    var shown=cat.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>=0});
+    var outN=cat.filter(function(p){return ws(p).out&&avail(p)}).length;
     html+='<div class="row sp"><h2>'+t('walk_h')+'</h2><button class="chip" data-a="mic" aria-label="mic">🎙</button></div>'+
-    '<p class="mut sm" style="margin:-8px 0 12px">'+t('walk_d')+' '+t('owner_pr')+'</p>'+whSelect()+
-    '<input id="srch" value="'+esc(Q)+'" placeholder="'+t('search')+'" autocomplete="off" style="margin-bottom:12px">';
-    if(!shown.length)html+='<div class="empty"><div class="ic">✦</div>'+t('nothing')+'</div>';
-    cats.forEach(function(c){
-      html+='<div class="card tight"><div class="mut sm" style="margin-bottom:2px">'+t('cat_'+c)+'</div>'+
-      shown.filter(function(p){return p.cat===c}).map(function(p){
-        var w=ws(p),pr=priceOf(p);
-        return '<div class="item '+(w.out?'out':'')+'"><div class="row grow" data-a="out" data-id="'+p.id+'" role="button" tabindex="0"><div class="tick">✓</div><div class="grow"><div class="nm">'+esc(N(p.name))+'</div><div class="xs mut">'+(pr>0?fmt(pr)+' '+t('cur'):t('no_price'))+' / '+t('u_'+p.unit)+'</div></div></div>'+
-        '<div class="step"><button data-a="dec" data-id="'+p.id+'" aria-label="−">−</button><b>'+w.qty+'</b><button data-a="inc" data-id="'+p.id+'" aria-label="+">+</button><span class="xs mut">'+t('u_'+p.unit)+'</span></div></div>';
-      }).join('')+'</div>';
-    });
-    html+='<div class="card"><h3 style="margin-bottom:10px">'+t('np_h')+'</h3>'+
-    '<input id="np-name" placeholder="'+t('np_name')+'" autocomplete="off" maxlength="60">'+
-    '<select id="np-unit" class="gap">'+['pcs','kg','l','pack','box'].map(function(u){return '<option value="'+u+'">'+t('u_'+u)+'</option>'}).join('')+'</select>'+
-    '<button class="btn ghost full gap" data-a="addp">'+t('add')+'</button></div>'+
-    '<div class="sticky"><button class="btn full" data-a="send" '+(outN&&selWh()?'':'disabled')+'>'+t('send_b',outN)+'</button></div>';
+    '<p class="mut sm" style="margin:-8px 0 12px">'+t('walk_d')+'</p>'+whSelect();
+    if(wid){
+      html+='<input id="srch" value="'+esc(Q)+'" placeholder="'+t('search')+'" autocomplete="off" style="margin-bottom:12px">';
+      if(!cat.length)html+='<div class="empty"><div class="ic">✦</div>'+t('g_no_goods_wh')+'</div>';
+      else if(!shown.length)html+='<div class="empty"><div class="ic">✦</div>'+t('nothing')+'</div>';
+      else html+='<div class="card tight">'+shown.map(function(p){return walkRow(p,d)}).join('')+'</div>';
+    }
+    html+='<div class="sticky"><button class="btn full" data-a="send" '+(outN&&wid?'':'disabled')+'>'+t('send_b',outN)+'</button></div>';
   }
   if(tab==='reqs'){
     html+='<h2>'+t('orders_h')+'</h2>';
     if(!mine.length)html+='<div class="empty"><div class="ic">✦</div>'+t('empty_o')+'</div>';
     mine.forEach(function(r){
-      var un=unreadFor(r.id,'owner');
-      var wn=(DB.warehouses.filter(function(w){return w.id===r.wh})[0]||{}).name;
-      html+='<div class="card"><div class="row sp"><div><h3>'+t('kinds',r.items.length,reqQty(r))+'</h3><div class="mut sm">'+dateS(r.created)+(wn?' · '+esc(N(wn)):'')+'</div></div><div class="big" style="font-size:22px">'+money(reqTotal(r))+'</div></div>'+
+      var un=unreadFor(r.id,'owner'),w=whById(r.wh);
+      html+='<div class="card"><div class="row sp"><div><h3>'+t('kinds',r.items.length,reqQty(r))+'</h3><div class="mut sm">'+dateS(r.created)+(w?' · '+esc(N(w.name)):'')+'</div></div><div class="big" style="font-size:22px">'+money(worth(r))+'</div></div>'+
       timeline(r)+'<div class="sm mut gap">'+itemsText(r)+'</div>'+
       '<div class="row gap" style="flex-wrap:wrap">'+
       (r.status!=='new'?'<button class="btn sm ghost grow" data-a="chat" data-id="'+r.id+'">💬 '+t('chat')+(un?' ('+un+')':'')+'</button>':'')+
       '<button class="btn sm ghost grow" data-a="repeat" data-id="'+r.id+'">↻ '+t('repeat_s')+'</button>'+
       (r.status==='new'?'<button class="btn sm ghost grow" data-a="cancel" data-id="'+r.id+'">'+t('cancel_b')+'</button>':'')+'</div>'+
-      (r.status==='delivered'?'<button class="btn full gap" data-a="paid" data-id="'+r.id+'">'+t('paid_b')+'</button>':'')+'</div>';
+      (r.status==='delivered'?recvBlock(r):'')+
+      ((r.status==='received'||r.status==='paid')?payLines(r)+ownerPayControls(r)+rateBlock(r):'')+'</div>';
     });
   }
-  if(tab==='rep'){
-    var paid=mine.filter(function(r){return r.status==='paid'&&r.paidTs&&Date.now()-r.paidTs<30*DAY});
-    html+='<h2>'+t('rep_h')+'</h2>';
-    if(!paid.length)html+='<div class="empty"><div class="ic">◈</div>'+t('rep_none')+'</div>';
+  if(tab==='ledger'){
+    var debts=mine.filter(function(r){return dueOf(r)>0}),total=r2(debts.reduce(function(a,r){return a+dueOf(r)},0));
+    html+='<h2>'+t('d_h')+'</h2><div class="card"><div class="mut sm">'+t('d_total')+'</div>'+(total>0?'<div class="big" data-count="'+Math.round(total)+'" data-suf=" '+t('cur')+'">0</div>':'<div class="big" style="font-size:24px">'+t('d_none')+'</div>')+'</div>';
+    if(debts.length){
+      var byW={};debts.forEach(function(r){byW[r.wh]=(byW[r.wh]||0)+dueOf(r)});
+      html+='<div class="card"><h3>'+t('d_by_wh')+'</h3>'+Object.keys(byW).map(function(k){var w=whById(k);return '<div class="row sp item"><span>'+esc(w?N(w.name):'—')+'</span><b class="up">'+money(r2(byW[k]))+'</b></div>'}).join('')+'</div>';
+      html+='<div class="card"><h3>'+t('d_unpaid')+'</h3>'+debts.map(function(r){return '<div class="row sp item" data-a="tab" data-t="reqs" role="button" tabindex="0"><div><div>'+dateS(r.created)+'</div><div class="xs mut">'+t('kinds',r.items.length,reqQty(r))+'</div></div><b class="up">'+money(dueOf(r))+'</b></div>'}).join('')+'</div>';
+    }
+    var done=mine.filter(function(r){return (r.status==='received'||r.status==='paid')&&r.recvTs&&Date.now()-r.recvTs<30*DAY});
+    html+='<h2 style="margin-top:20px">'+t('rep_h')+'</h2>';
+    if(!done.length)html+='<div class="empty"><div class="ic">◈</div>'+t('rep_none')+'</div>';
     else{
-      var spent=paid.reduce(function(a,r){return a+reqTotal(r)},0);
-      var withDel=paid.filter(function(r){return r.delTs});
+      var spent=done.reduce(function(a,r){return a+(r.finalTotal||0)},0);
+      var withDel=done.filter(function(r){return r.delTs});
       var avg=withDel.length?withDel.reduce(function(a,r){return a+(r.delTs-r.created)},0)/withDel.length:0;
       var top={};
       mine.forEach(function(r){r.items.forEach(function(i){var k=N(i.name);top[k]=(top[k]||0)+1})});
       var topArr=Object.keys(top).map(function(k){return {n:k,c:top[k]}}).sort(function(a,b){return b.c-a.c}).slice(0,5);
       var tm=topArr.length?topArr[0].c:1;
       html+='<div class="card"><div class="mut sm">'+t('rep_spent')+'</div><div class="big" data-count="'+Math.round(spent)+'" data-suf=" '+t('cur')+'">0</div></div>'+
-      '<div class="grid2"><div class="card"><div class="mut sm">'+t('rep_cnt')+'</div><div class="big">'+paid.length+'</div></div><div class="card"><div class="mut sm">'+t('rep_avg')+'</div><div class="big" style="font-size:22px">'+(avg?dur(avg):'—')+'</div></div></div>'+
-      '<div class="card gap"><h3>'+t('rep_7')+'</h3>'+barsHtml(last7(mine.filter(function(r){return r.status==='paid'}),'paidTs'))+'</div>'+
+      '<div class="grid2"><div class="card"><div class="mut sm">'+t('rep_cnt')+'</div><div class="big">'+done.length+'</div></div><div class="card"><div class="mut sm">'+t('rep_avg')+'</div><div class="big" style="font-size:22px">'+(avg?dur(avg):'—')+'</div></div></div>'+
+      '<div class="card gap"><h3>'+t('rep_7')+'</h3>'+barsHtml(last7(mine.filter(function(r){return r.recvTs}),'recvTs',function(r){return r.finalTotal||0}))+'</div>'+
       '<div class="card"><h3>'+t('rep_top')+'</h3>'+topArr.map(function(x){return '<div class="gap"><div class="row sp sm"><span>'+esc(x.n)+'</span><span class="gold">×'+x.c+'</span></div><div class="hbar"><i style="width:'+Math.round(x.c/tm*100)+'%"></i></div></div>'}).join('')+'</div>';
     }
   }
@@ -583,27 +799,48 @@ function owner(){
     '<button class="btn full gap" data-a="pay" '+(pend?'disabled':'')+'>'+(pend?t('pay_wait'):t('pay_send'))+'</button></div>';
     if(pays.length)html+='<div class="card"><h3>'+t('pay_hist')+'</h3>'+pays.map(function(p){return '<div class="row sp item"><div><div>'+esc(p.code)+'</div><div class="xs mut">'+dateS(p.ts)+'</div></div><span class="tag '+(p.status==='ok'?'ok':p.status==='rejected'?'bad':'')+'">'+(p.status==='ok'?t('pay_ok'):p.status==='rejected'?t('pay_rej'):t('pay_pend'))+'</span></div>'}).join('')+'</div>';
   }
-  return html+nav([['home',t('t_home'),'⌂'],['walk',t('t_walk'),'✓'],['reqs',t('t_reqs'),'☰',unread],['rep',t('t_rep'),'◈'],['sub',t('t_sub'),'★']]);
+  return subBanner(st)+html+nav([['home',t('t_home'),'⌂'],['walk',t('t_walk'),'✓'],['reqs',t('t_reqs'),'☰',unread],['ledger',t('t_ledger'),'◈',debt],['sub',t('t_sub'),'★']]);
 }
 
 /* ================= warehouse ================= */
+function whPayControls(r){
+  var pays=DB.payq[r.id]||[],html='';
+  pays.filter(function(p){return !p.confirmed}).forEach(function(p){
+    html+='<div class="row sp sm gap"><span>'+money(p.amount)+' · '+t('who_owner')+'</span><span class="row"><button class="btn sm" data-a="payconf" data-id="'+p.id+'">'+t('d_confirm')+'</button><button class="btn sm ghost" data-a="payrej" data-id="'+p.id+'">'+t('d_reject')+'</button></span></div>';
+  });
+  if(dueOf(r)>0.004){
+    html+='<div class="row gap"><input id="wpa-'+r.id+'" type="number" inputmode="decimal" min="0" step="any" placeholder="'+t('d_amount')+'"><button class="btn sm" data-a="whpay" data-id="'+r.id+'">'+t('d_got_money')+'</button></div>';
+  }
+  return html;
+}
+function goodsCard(p){
+  var img=photoUrl(p);
+  return '<div class="card tight"><div class="row">'+
+  '<label class="thumb" aria-label="'+t('g_photo')+'">'+(img?'<img src="'+esc(img)+'" alt="">':'📷')+'<input type="file" accept="image/*" data-photo="'+p.id+'"></label>'+
+  '<div class="grow"><input data-pf="name" data-pid="'+p.id+'" value="'+esc(p.name)+'" maxlength="80" aria-label="'+t('g_name')+'"></div></div>'+
+  '<div class="pf gap"><div><div class="xs mut">'+t('g_price')+' / '+t('u_'+p.unit)+'</div><input data-pf="price" data-pid="'+p.id+'" type="number" inputmode="decimal" min="0" step="any" value="'+p.price+'"></div>'+
+  '<div><div class="xs mut">'+t('g_stock')+'</div><input data-pf="stock" data-pid="'+p.id+'" type="number" inputmode="decimal" min="0" step="any" value="'+(p.stock===null?'':p.stock)+'"></div></div>'+
+  '<div class="row gap"><button class="btn sm grow '+(p.available?'':'ghost')+'" data-a="gtoggle" data-id="'+p.id+'">'+(p.available?'✓ '+t('g_avail'):t('g_out'))+'</button></div>'+
+  askDelBtns('prod',p.id)+'</div>';
+}
 function wh(){
-  var html='',queue=DB.requests.filter(function(r){return r.status==='new'}).sort(function(a,b){return a.created-b.created});
+  var html='',mw=myWhObj();
+  var queue=DB.requests.filter(function(r){return r.status==='new'}).sort(function(a,b){return a.created-b.created});
   var mineAll=DB.requests.filter(function(r){return r.status!=='paid'&&r.status!=='new'}).sort(function(a,b){return a.created-b.created});
-  var unread=unreadTotal('wh',mineAll);
+  var unread=unreadTotal('wh',mineAll),pendPay=0;
+  mineAll.forEach(function(r){pendPay+=(DB.payq[r.id]||[]).filter(function(p){return !p.confirmed}).length});
+  var banner=(mw&&!mw.approved)?'<div class="banner">'+t('g_pending')+'</div>':'';
   if(tab==='home'||tab==='queue'){
     var stores={};queue.forEach(function(r){stores[r.storeId]=1});
     var items=queue.reduce(function(a,r){return a+reqQty(r)},0);
-    html+='<h2>'+t('queue_h')+'</h2><div class="sum"><div class="card"><div class="mut sm">'+t('q_stores')+'</div><div class="big">'+Object.keys(stores).length+'</div></div><div class="card"><div class="mut sm">'+t('q_items')+'</div><div class="big">'+items+'</div></div></div>';
+    html+='<h2>'+t('queue_h')+'</h2>'+(mw?'<div class="mut sm" style="margin:-8px 0 12px">'+t('my_wh',esc(N(mw.name))+(mw.addr?' — '+esc(N(mw.addr)):''))+'</div>':'')+'<div class="sum"><div class="card"><div class="mut sm">'+t('q_stores')+'</div><div class="big">'+Object.keys(stores).length+'</div></div><div class="card"><div class="mut sm">'+t('q_items')+'</div><div class="big">'+items+'</div></div></div>';
     if(!queue.length)html+='<div class="empty"><div class="ic">✦</div>'+t('q_empty')+'</div>';
     queue.forEach(function(r,i){
       var st=store(r.storeId),open=openReq===r.id;
-      var miss=r.items.filter(function(it){return !(it.price>0)});
       html+='<div class="card">'+(i===0?'<span class="tag ok" style="margin-bottom:8px">'+t('first')+'</span>':'')+
       '<div class="row sp" data-a="open" data-id="'+r.id+'" role="button" tabindex="0"><div class="grow"><h3>'+esc(N(st.name))+'</h3><div class="mut sm">'+esc(N(st.addr))+'</div></div><div style="text-align:right"><div class="gold">'+dur(Date.now()-r.created)+'</div><div class="xs mut">'+t('waiting')+'</div></div></div>'+
       '<div class="row sp gap"><div class="sm">'+t('kinds',r.items.length,reqQty(r))+'</div><div class="gold">'+money(reqTotal(r))+'</div></div>'+
-      (miss.length?'<div class="tag bad gap">'+t('pr_warn',miss.map(function(it){return esc(N(it.name))}).join(', '))+'</div>':'')+
-      (open?'<hr>'+r.items.map(function(it){return '<div class="row sp sm" style="padding:3px 0"><span>'+esc(N(it.name))+'</span><span class="mut">'+it.qty+' '+t('u_'+it.unit)+'</span></div>'}).join(''):'')+
+      (open?'<hr>'+r.items.map(function(it){return '<div class="row sp sm" style="padding:3px 0"><span>'+esc(N(it.name))+'</span><span class="mut">'+it.qty+' '+t('u_'+it.unit)+' · '+money(it.price*it.qty)+'</span></div>'}).join(''):'')+
       '<button class="btn full gap" data-a="accept" data-id="'+r.id+'">'+t('accept')+'</button></div>';
     });
   }
@@ -612,54 +849,91 @@ function wh(){
     if(!mineAll.length)html+='<div class="empty"><div class="ic">✦</div>'+t('mine_e')+'</div>';
     mineAll.forEach(function(r){
       var st=store(r.storeId),label=r.status==='accepted'?t('go_b'):r.status==='onway'?t('done_b'):null,un=unreadFor(r.id,'wh');
-      html+='<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(st.name))+'</h3><div class="mut sm">'+esc(N(st.addr))+'</div></div><div class="gold">'+money(reqTotal(r))+'</div></div>'+
+      html+='<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(st.name))+'</h3><div class="mut sm">'+esc(N(st.addr))+'</div></div><div class="gold">'+money(worth(r))+'</div></div>'+
       timeline(r)+'<div class="sm mut gap">'+itemsText(r)+'</div>'+
       '<button class="btn sm ghost full gap" data-a="chat" data-id="'+r.id+'">💬 '+t('chat')+(un?' ('+un+')':'')+'</button>'+
-      (label?'<button class="btn full gap" data-a="adv" data-id="'+r.id+'">'+label+'</button>':'<p class="sm gold gap">'+t('wait_pay')+'</p>')+'</div>';
+      (label?'<button class="btn full gap" data-a="adv" data-id="'+r.id+'">'+label+'</button>':'')+
+      (r.status==='delivered'?'<p class="sm gold gap">'+t('rc_wait',Object.keys(r.recv).length,r.items.length)+'</p>':'')+
+      (r.status==='received'?payLines(r)+whPayControls(r):'')+'</div>';
     });
   }
-  if(tab==='prices'){
-    var pr=myPrices(),cat=catalog().sort(function(a,b){return (pr[a.k]>0?1:0)-(pr[b.k]>0?1:0)});
-    html+='<h2>'+t('pr_h')+'</h2><p class="mut sm" style="margin:-8px 0 12px">'+t('pr_d')+'</p><div class="card tight">'+
-    cat.map(function(c){
-      var has=pr[c.k]>0;
-      return '<div class="item"><div class="grow"><div>'+esc(N(c.name))+'</div><div class="xs '+(has?'mut':'gold')+'">'+(has?t('u_'+c.unit):t('no_price')+' / '+t('u_'+c.unit))+'</div></div>'+
-      '<input type="number" min="0" step="0.1" inputmode="decimal" style="width:110px" data-pk="'+esc(c.k)+'" value="'+(has?pr[c.k]:'')+'" placeholder="'+t('pr_ph')+'" aria-label="'+esc(N(c.name))+'"></div>';
-    }).join('')+'</div>';
+  if(tab==='goods'){
+    var cat=catOf(me.whId).slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+    html+='<h2>'+t('g_h')+'</h2><p class="mut sm" style="margin:-8px 0 12px">'+t('g_d')+'</p>'+
+    '<div class="card"><h3 style="margin-bottom:10px">'+t('g_add')+'</h3>'+
+    '<input id="g-name" placeholder="'+t('g_name')+'" autocomplete="off" maxlength="80">'+
+    '<div class="grid2 gap"><select id="g-unit" aria-label="'+t('g_unit')+'">'+['pcs','kg','l','pack','box'].map(function(u){return '<option value="'+u+'">'+t('u_'+u)+'</option>'}).join('')+'</select>'+
+    '<input id="g-price" type="number" inputmode="decimal" min="0" step="any" placeholder="'+t('g_price')+'"></div>'+
+    '<input id="g-stock" class="gap" type="number" inputmode="decimal" min="0" step="any" placeholder="'+t('g_stock')+'">'+
+    '<button class="btn full gap" data-a="gadd">'+t('add')+'</button></div>';
+    if(!cat.length)html+='<div class="empty"><div class="ic">✦</div>'+t('g_empty')+'</div>';
+    html+=cat.map(goodsCard).join('');
   }
-  if(tab==='earn'){
-    var paid=DB.requests.filter(function(r){return r.status==='paid'});
-    var wt=DB.requests.filter(function(r){return r.status==='delivered'});
-    var total=paid.reduce(function(a,r){return a+reqTotal(r)},0);
-    html+='<h2>'+t('earn_h')+'</h2><div class="card"><div class="mut sm">'+t('earn_got')+'</div><div class="big" data-count="'+Math.round(total)+'" data-suf=" '+t('cur')+'">0</div>'+
-    '<div class="sm mut gap">'+t('earn_wait',money(wt.reduce(function(a,r){return a+reqTotal(r)},0)))+'</div></div>'+
-    '<div class="card"><h3>'+t('earn_w')+'</h3>'+barsHtml(last7(paid,'paidTs'))+'</div>'+
-    '<div class="card"><div class="row sp"><span>'+t('earn_n')+'</span><b class="gold">'+paid.length+'</b></div></div>';
+  if(tab==='clients'){
+    var ids={};DB.requests.forEach(function(r){ids[r.storeId]=1});
+    html+='<h2>'+t('c_h')+'</h2>';
+    var list=Object.keys(ids);
+    if(!list.length)html+='<div class="empty"><div class="ic">✦</div>'+t('c_none')+'</div>';
+    list.forEach(function(sid){
+      var st=store(sid),rs=DB.requests.filter(function(r){return r.storeId===sid});
+      var debt=r2(rs.reduce(function(a,r){return a+dueOf(r)},0));
+      html+='<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(st.name))+'</h3><div class="mut sm">'+esc(N(st.addr))+'</div></div><div style="text-align:right"><div class="'+(debt>0?'up':'down')+'">'+t('c_debt',money(debt))+'</div><div class="xs mut">'+t('c_orders',rs.length)+'</div></div></div>'+
+      '<div class="xs mut gap">'+t('c_disc')+'</div><input data-disc="'+sid+'" type="number" inputmode="decimal" min="0" max="90" step="any" value="'+(DB.disc[sid]||0)+'" style="margin-top:4px"></div>';
+    });
   }
-  return html+nav([['queue',t('t_queue'),'☰'],['mine',t('t_mine'),'📦',unread],['prices',t('t_prices'),'🏷',missingPrices().length],['earn',t('t_earn'),'＄']]);
+  if(tab==='report'){
+    var paid=DB.requests.filter(function(r){return r.paidTotal>0});
+    var income=r2(paid.reduce(function(a,r){return a+r.paidTotal},0));
+    var debtAll=r2(DB.requests.reduce(function(a,r){return a+dueOf(r)},0));
+    var sold=DB.requests.filter(function(r){return r.recvTs&&r.finalTotal!=null});
+    var byStore={};sold.forEach(function(r){byStore[r.storeId]=(byStore[r.storeId]||0)+r.finalTotal});
+    var best=Object.keys(byStore).map(function(k){return {s:store(k),v:byStore[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,3);
+    var bm=best.length?Math.max(best[0].v,1):1;
+    html+='<h2>'+t('t_rep')+'</h2><div class="card"><div class="mut sm">'+t('w_income')+'</div><div class="big" data-count="'+Math.round(income)+'" data-suf=" '+t('cur')+'">0</div>'+
+    '<div class="sm mut gap">'+t('w_debts')+': '+money(debtAll)+'</div></div>'+
+    '<div class="card"><div class="mut sm">'+t('w_rating')+'</div>'+(mw&&mw.ratingCount?'<div class="big" style="font-size:28px">'+stars(mw.rating)+' '+mw.rating.toFixed(1)+'</div><div class="xs mut">'+t('a_rating',mw.rating.toFixed(1),mw.ratingCount)+'</div>':'<div class="sm mut gap">'+t('w_no_rating')+'</div>')+'</div>'+
+    '<div class="card"><h3>'+t('w_week')+'</h3>'+barsHtml(last7(sold,'recvTs',function(r){return r.finalTotal||0}))+'</div>'+
+    (best.length?'<div class="card"><h3>'+t('w_best')+'</h3>'+best.map(function(x){return '<div class="gap"><div class="row sp sm"><span>'+esc(N(x.s.name))+'</span><span class="gold">'+money(r2(x.v))+'</span></div><div class="hbar"><i style="width:'+Math.round(x.v/bm*100)+'%"></i></div></div>'}).join('')+'</div>':'')+
+    '<div class="card"><div class="row sp"><span>'+t('earn_n')+'</span><b class="gold">'+DB.requests.filter(function(r){return r.status==='paid'}).length+'</b></div></div>';
+  }
+  return banner+html+nav([['queue',t('t_queue'),'☰'],['mine',t('t_mine'),'📦',unread+pendPay],['goods',t('t_goods'),'🏷'],['clients',t('t_clients'),'🏬'],['report',t('t_rep'),'◈']]);
 }
 
 /* ================= admin ================= */
+function adminStores(){return DB.stores.filter(function(s){return DB.roles[s.ownerId]==='owner'})}
 function admin(){
-  var html='',act=DB.stores.filter(active).length,pend=DB.payments.filter(function(p){return p.status==='pending'});
+  var html='',sts=adminStores(),act=sts.filter(active).length,pend=DB.payments.filter(function(p){return p.status==='pending'});
+  var whPend=DB.warehouses.filter(function(w){return !w.approved}).length;
   if(tab==='home'||tab==='dash'){
-    var paid=DB.requests.filter(function(r){return r.status==='paid'});
-    var vol=paid.reduce(function(a,r){return a+reqTotal(r)},0);
-    var byStore={};DB.requests.forEach(function(r){byStore[r.storeId]=(byStore[r.storeId]||0)+reqTotal(r)});
-    var top=Object.keys(byStore).map(function(k){return {s:store(k),v:byStore[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,3);
+    var paid=DB.requests.filter(function(r){return r.status==='paid'||r.status==='received'});
+    var vol=paid.reduce(function(a,r){return a+(r.finalTotal||0)},0);
+    var byStore={};DB.requests.forEach(function(r){byStore[r.storeId]=(byStore[r.storeId]||0)+worth(r)});
+    var top=Object.keys(byStore).map(function(k){return {s:store(k),v:byStore[k]}}).filter(function(x){return DB.roles[x.s.ownerId]==='owner'}).sort(function(a,b){return b.v-a.v}).slice(0,3);
     var tm=top.length?Math.max(top[0].v,1):1;
     html+='<h2>'+t('adm_h')+'</h2><div class="card"><div class="mut sm">'+t('adm_rev')+'</div><div class="big" data-count="'+(act*FEE)+'" data-suf=" '+t('cur')+'">0</div><div class="sm mut gap">'+t('adm_rev_d',act,FEE)+'</div></div>'+
-    '<div class="grid2"><div class="card"><div class="mut sm">'+t('adm_st')+'</div><div class="big" data-count="'+DB.stores.length+'">0</div></div><div class="card"><div class="mut sm">'+t('adm_exp')+'</div><div class="big" data-count="'+(DB.stores.length-act)+'">0</div></div></div>'+
-    '<div class="grid2 gap"><div class="card"><div class="mut sm">'+t('adm_rq')+'</div><div class="big" data-count="'+DB.requests.length+'">0</div></div><div class="card"><div class="mut sm">'+t('adm_vol')+'</div><div class="big" style="font-size:24px" data-count="'+Math.round(vol)+'" data-suf=" '+t('cur')+'">0</div></div></div>'+
-    (top.length?'<div class="card gap"><h3>'+t('adm_top')+'</h3>'+top.map(function(x){return '<div class="gap"><div class="row sp sm"><span>'+esc(N(x.s.name))+'</span><span class="gold">'+money(x.v)+'</span></div><div class="hbar"><i style="width:'+Math.round(x.v/tm*100)+'%"></i></div></div>'}).join('')+'</div>':'');
+    '<div class="grid2"><div class="card"><div class="mut sm">'+t('a_stores_n')+'</div><div class="big" data-count="'+sts.length+'">0</div></div><div class="card"><div class="mut sm">'+t('a_whs_n')+'</div><div class="big" data-count="'+DB.warehouses.length+'">0</div></div></div>'+
+    '<div class="grid2 gap"><div class="card"><div class="mut sm">'+t('adm_exp')+'</div><div class="big" data-count="'+(sts.length-act)+'">0</div></div><div class="card"><div class="mut sm">'+t('adm_rq')+'</div><div class="big" data-count="'+DB.requests.length+'">0</div></div></div>'+
+    '<div class="card gap"><div class="mut sm">'+t('adm_vol')+'</div><div class="big" style="font-size:26px" data-count="'+Math.round(vol)+'" data-suf=" '+t('cur')+'">0</div></div>'+
+    (top.length?'<div class="card"><h3>'+t('adm_top')+'</h3>'+top.map(function(x){return '<div class="gap"><div class="row sp sm"><span>'+esc(N(x.s.name))+'</span><span class="gold">'+money(x.v)+'</span></div><div class="hbar"><i style="width:'+Math.round(x.v/tm*100)+'%"></i></div></div>'}).join('')+'</div>':'');
   }
   if(tab==='stores'){
-    html+='<h2>'+t('adm_st')+'</h2>';
-    if(!DB.stores.length)html+='<div class="empty"><div class="ic">✦</div>—</div>';
-    html+=DB.stores.map(function(s){
+    html+='<h2>'+t('adm_st')+' <span class="mut" style="font-size:18px">'+sts.length+'</span></h2>';
+    if(!sts.length)html+='<div class="empty"><div class="ic">✦</div>'+t('a_st_none')+'</div>';
+    html+=sts.map(function(s){
       var a=active(s);
-      return '<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(s.name))+'</h3><div class="mut sm">'+esc(N(s.addr))+'</div></div><span class="tag '+(a?'ok':'bad')+'">'+(a?t('days_s',Math.ceil((s.subEnd-Date.now())/DAY)):t('over'))+'</span></div>'+
-      '<div class="row gap"><button class="btn sm grow" data-a="ext" data-id="'+s.id+'">'+t('ext')+'</button><button class="btn sm ghost grow" data-a="block" data-id="'+s.id+'">'+t('block')+'</button></div></div>';
+      return '<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(s.name))+'</h3><div class="mut sm">'+esc(N(s.addr))+'</div><div class="xs mut">'+t('a_reg',dateS(s.created))+'</div></div><span class="tag '+(a?'ok':'bad')+'">'+(a?t('days_s',Math.ceil((s.subEnd-Date.now())/DAY)):t('over'))+'</span></div>'+
+      '<div class="row gap"><button class="btn sm grow" data-a="ext" data-id="'+s.id+'">'+t('ext')+'</button><button class="btn sm ghost grow" data-a="block" data-id="'+s.id+'">'+t('block')+'</button></div>'+
+      askDelBtns('acct',s.ownerId)+'</div>';
+    }).join('');
+  }
+  if(tab==='whs'){
+    html+='<h2>'+t('a_whs_n')+' <span class="mut" style="font-size:18px">'+DB.warehouses.length+'</span></h2>';
+    if(!DB.warehouses.length)html+='<div class="empty"><div class="ic">✦</div>'+t('a_wh_none')+'</div>';
+    html+=DB.warehouses.slice().sort(function(a,b){return (a.approved?1:0)-(b.approved?1:0)}).map(function(w){
+      return '<div class="card"><div class="row sp"><div class="grow"><h3>'+esc(N(w.name))+'</h3><div class="mut sm">'+esc(N(w.addr))+'</div><div class="xs mut">'+t('a_reg',dateS(w.created))+(w.ratingCount?' · '+t('a_rating',w.rating.toFixed(1),w.ratingCount):'')+'</div></div>'+
+      '<span class="tag '+(w.approved?'ok':'bad')+'">'+(w.approved?t('a_verified'):t('a_wh_pending'))+'</span></div>'+
+      (w.approved?'':'<button class="btn full gap" data-a="whapprove" data-id="'+w.id+'">'+t('a_approve')+'</button>')+
+      askDelBtns('acct',w.ownerId)+'</div>';
     }).join('');
   }
   if(tab==='pays'){
@@ -676,7 +950,7 @@ function admin(){
       '<div class="row gap"><button class="btn sm grow" data-a="approve" data-id="'+p.id+'">'+t('approve')+'</button><button class="btn sm ghost grow" data-a="reject" data-id="'+p.id+'">'+t('reject')+'</button></div></div>';
     });
   }
-  return html+nav([['dash',t('t_dash'),'◈'],['stores',t('t_stores'),'🏬'],['pays',t('t_pays'),'＄',pend.length]]);
+  return html+nav([['dash',t('t_dash'),'◈'],['stores',t('t_stores'),'🏬'],['whs',t('t_whs'),'📦',whPend],['pays',t('t_pays'),'＄',pend.length]]);
 }
 
 /* ================= render ================= */
@@ -699,7 +973,7 @@ function r(){
   countUp();
 }
 function pushNav(){try{history.pushState({t:tab,c:chatReq},'')}catch(e){}}
-function setTab(x){tab=x;lastTab=null;chatReq=null;Q='';window.scrollTo(0,0);pushNav();r()}
+function setTab(x){tab=x;lastTab=null;chatReq=null;Q='';recvEdit=null;delAsk=null;window.scrollTo(0,0);pushNav();r()}
 window.addEventListener('popstate',function(e){
   var st=e.state;if(!me||phase!=='app')return;
   if(st&&st.t){tab=st.t;chatReq=st.c||null;lastTab=null;r()}
@@ -714,19 +988,12 @@ function mapMsgs(rows){
   rows.forEach(function(m){(out[m.request_id]=out[m.request_id]||[]).push({id:m.id,from:m.sender_role,text:m.body,ts:ms(m.created_at)})});
   return out;
 }
-function mapPrices(rows){
-  var out={};
-  rows.forEach(function(p){(out[p.warehouse_id]=out[p.warehouse_id]||{})[p.pkey]=Number(p.price)});
-  return out;
-}
-async function loadProducts(){
-  var rows=await q(sb.from('products').select('*').eq('store_id',me.storeId).order('created_at',{ascending:true}));
-  if(!rows.length){
-    var ins=defaultList().map(function(d){return {store_id:me.storeId,name:d.name,cat:d.cat,unit:d.unit}});
-    await q(sb.from('products').insert(ins).select());
-    rows=await q(sb.from('products').select('*').eq('store_id',me.storeId).order('created_at',{ascending:true}));
-  }
-  DB.products=rows.map(function(p){return {id:p.id,name:p.name,cat:p.cat,unit:p.unit}});
+function groupBy(rows,key,fn){var out={};rows.forEach(function(x){(out[x[key]]=out[x[key]]||[]).push(fn(x))});return out}
+function mapCommon(res){
+  DB.requests=res.requests.map(mapReq);
+  var pq=groupBy(res.rpay,'request_id',function(p){return {id:p.id,amount:Number(p.amount),by:p.by_role,confirmed:!!p.confirmed,ts:ms(p.created_at)}});
+  DB.payq=pq;
+  DB.ratings={};res.ratings.forEach(function(x){DB.ratings[x.request_id]=x.stars});
 }
 async function loadAll(){
   var role=me.role;
@@ -734,44 +1001,63 @@ async function loadAll(){
     var st=await q(sb.from('stores').select('*').eq('owner_id',me.id));
     DB.stores=st.map(mapStore);me.storeId=st[0]?st[0].id:null;
     if(!me.storeId)throw new Error('store missing');
+    var since=new Date(Date.now()-60*DAY).toISOString();
     var res=await Promise.all([
       q(sb.from('warehouses').select('*').order('name')),
-      q(sb.from('warehouse_prices').select('*')),
-      q(sb.from('requests').select('*').eq('store_id',me.storeId).order('created_at',{ascending:false})),
+      q(sb.from('warehouse_products').select('*').order('name')),
+      q(sb.from('price_history').select('*').gte('changed_at',since).order('changed_at',{ascending:true})),
+      q(sb.from('store_discounts').select('*').eq('store_id',me.storeId)),
+      q(sb.from('requests').select('*').order('created_at',{ascending:false})),
+      q(sb.from('request_payments').select('*').order('created_at',{ascending:true})),
+      q(sb.from('ratings').select('*')),
       q(sb.from('payments').select('*').eq('store_id',me.storeId).order('created_at',{ascending:false})),
       q(sb.from('messages').select('*').order('created_at',{ascending:true})),
-      loadProducts(),
       q(sb.from('app_settings').select('*'))
     ]);
-    DB.warehouses=res[0].map(mapWh);DB.prices=mapPrices(res[1]);DB.requests=res[2].map(mapReq);DB.payments=res[3].map(mapPay);DB.chats=mapMsgs(res[4]);DB.pay=payList(res[6]);
+    DB.warehouses=res[0].map(mapWh);
+    DB.catalog=groupBy(res[1],'warehouse_id',mapProd);
+    DB.hist=groupBy(res[2],'product_id',function(h){return {price:Number(h.price),ts:ms(h.changed_at)}});
+    DB.disc={};res[3].forEach(function(d){DB.disc[d.warehouse_id]=Number(d.percent)});
+    mapCommon({requests:res[4],rpay:res[5],ratings:res[6]});
+    DB.payments=res[7].map(mapPay);DB.chats=mapMsgs(res[8]);DB.pay=payList(res[9]);
   }else if(role==='wh'){
     var w=await q(sb.from('warehouses').select('*').eq('owner_id',me.id));
     DB.warehouses=w.map(mapWh);me.whId=w[0]?w[0].id:null;
     if(!me.whId)throw new Error('warehouse missing');
     var res2=await Promise.all([
       q(sb.from('stores').select('*')),
-      q(sb.from('warehouse_prices').select('*').eq('warehouse_id',me.whId)),
+      q(sb.from('warehouse_products').select('*').eq('warehouse_id',me.whId).order('name')),
+      q(sb.from('store_discounts').select('*').eq('warehouse_id',me.whId)),
       q(sb.from('requests').select('*').eq('warehouse_id',me.whId).order('created_at',{ascending:true})),
+      q(sb.from('request_payments').select('*').order('created_at',{ascending:true})),
+      q(sb.from('ratings').select('*')),
       q(sb.from('messages').select('*').order('created_at',{ascending:true}))
     ]);
-    DB.stores=res2[0].map(mapStore);DB.prices=mapPrices(res2[1]);DB.requests=res2[2].map(mapReq);DB.chats=mapMsgs(res2[3]);DB.payments=[];
+    DB.stores=res2[0].map(mapStore);
+    DB.catalog=groupBy(res2[1],'warehouse_id',mapProd);
+    DB.disc={};res2[2].forEach(function(d){DB.disc[d.store_id]=Number(d.percent)});
+    mapCommon({requests:res2[3],rpay:res2[4],ratings:res2[5]});
+    DB.chats=mapMsgs(res2[6]);DB.payments=[];DB.hist={};
   }else{
     var res3=await Promise.all([
       q(sb.from('stores').select('*').order('created_at')),
-      q(sb.from('warehouses').select('*')),
+      q(sb.from('warehouses').select('*').order('created_at')),
+      q(sb.from('profiles').select('id,role')),
       q(sb.from('requests').select('*').order('created_at',{ascending:false})),
       q(sb.from('payments').select('*').order('created_at',{ascending:false})),
       q(sb.from('app_settings').select('*'))
     ]);
-    DB.pay=payList(res3[4]);
-    DB.stores=res3[0].map(mapStore);DB.warehouses=res3[1].map(mapWh);DB.requests=res3[2].map(mapReq);DB.payments=res3[3].map(mapPay);DB.chats={};DB.prices={};
+    DB.stores=res3[0].map(mapStore);DB.warehouses=res3[1].map(mapWh);
+    DB.roles={};res3[2].forEach(function(p){DB.roles[p.id]=p.role});
+    DB.requests=res3[3].map(mapReq);DB.payments=res3[4].map(mapPay);DB.pay=payList(res3[5]);
+    DB.chats={};DB.catalog={};DB.payq={};DB.ratings={};
   }
 }
 function subscribe(){
   try{
     if(chan){sb.removeChannel(chan);chan=null}
     chan=sb.channel('zk-'+me.id);
-    ['requests','messages','payments','stores','warehouse_prices','app_settings'].forEach(function(tb){chan.on('postgres_changes',{event:'*',schema:'public',table:tb},schedule)});
+    ['requests','messages','payments','stores','warehouses','warehouse_products','request_payments','store_discounts','ratings','app_settings'].forEach(function(tb){chan.on('postgres_changes',{event:'*',schema:'public',table:tb},schedule)});
     chan.subscribe();
   }catch(e){}
 }
@@ -792,21 +1078,28 @@ async function afterLogin(user){
   var pr=await sb.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
   if(pr.error||!pr.data){await sb.auth.signOut();throw new Error('profile missing')}
   me={id:user.id,email:user.email,role:pr.data.role,storeId:null,whId:null};
-  tab=defaultTab(me.role);lastTab=null;chatReq=null;walk={};
+  tab=defaultTab(me.role);lastTab=null;chatReq=null;walk={};recvEdit=null;delAsk=null;
   await loadAll();
   phase='app';subscribe();pushNav();r();
 }
 function resetSession(){
   try{if(chan&&sb)sb.removeChannel(chan)}catch(e){}
-  chan=null;me=null;phase='auth';chatReq=null;walk={};
-  DB={stores:[],warehouses:[],products:[],prices:{},requests:[],chats:{},payments:[],pay:[]};
+  chan=null;me=null;phase='auth';chatReq=null;walk={};DB=emptyDB();
+}
+function isCloneErr(e){var m=String(e&&(e.message||e)||'');return (e&&e.name==='DataCloneError')||/could not be cloned|DataCloneError/i.test(m)}
+function safeFetch(url,opts){
+  var go=function(o){try{return Promise.resolve(fetch(url,o))}catch(e){return Promise.reject(e)}};
+  return go(opts).catch(function(e){
+    if(opts&&opts.signal&&isCloneErr(e)){var o2={};for(var k in opts)if(k!=='signal')o2[k]=opts[k];return go(o2)}
+    throw e;
+  });
 }
 async function boot(){
   phase='boot';r();
   try{
     if(!sb){
       if(!window.supabase){phase='fatal';fatalMsg=t('offline');r();return}
-      sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+      sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true},global:{fetch:safeFetch}});
       sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'&&me){resetSession();r()}});
     }
     var s=await sb.auth.getSession();
@@ -816,18 +1109,23 @@ async function boot(){
     phase='fatal';fatalMsg=t('offline');r();
   }
 }
+function inPreview(){
+  try{return window.self!==window.top||/^(about|blob|data):/.test(location.protocol)}catch(e){return true}
+}
 function rawErr(e){return e?((e.name||'')+': '+(e.message||e.msg||String(e))):'?'}
 async function netCheck(){
   try{
-    var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},8000):null;
-    var res=await fetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY},signal:ctl?ctl.signal:undefined});
-    if(tm)clearTimeout(tm);
+    var res=await Promise.race([
+      safeFetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY}}),
+      new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},8000)})
+    ]);
     return 'net: HTTP '+res.status;
   }catch(e){return 'net: '+rawErr(e)}
 }
 async function showAuthErr(msg,e){
   var net=await netCheck();
-  lastErr=msg+' ['+rawErr(e)+'] '+net;
+  var offline=/fetch|network|timeout/i.test(rawErr(e)+' '+net);
+  lastErr=(offline&&inPreview()?t('preview_hint',SITE):msg)+' ['+rawErr(e)+'] '+net;
   r();toast(msg,6000);
 }
 function authErr(e){
@@ -840,19 +1138,24 @@ function authErr(e){
 }
 function failMsg(e){
   var m=(e&&e.message||'').toLowerCase();
-  if(m.indexOf('prices required')>=0)return t('pr_need');
   if(m.indexOf('row-level security')>=0)return t('no_sub');
+  if(m.indexOf('not enough stock')>=0||m.indexOf('check constraint')>=0)return t('no_stock_err');
+  if(m.indexOf('product unavailable')>=0||m.indexOf('unknown product')>=0)return t('unit_off');
+  if(m.indexOf('receiving incomplete')>=0)return t('rc_need_all');
+  if(m.indexOf('amount too large')>=0)return t('d_covered');
   if(m.indexOf('fetch')>=0||m.indexOf('network')>=0)return t('offline');
   return t('err',e&&e.message||'?');
 }
 async function run(fn){
   if(busy)return;busy=true;
-  try{await fn()}catch(e){if(!me){await showAuthErr(failMsg(e),e)}else toast(failMsg(e))}
+  try{await fn()}catch(e){if(!me){await showAuthErr(failMsg(e),e)}else{toast(failMsg(e),3500);try{await loadAll();r()}catch(x){}}}
   finally{busy=false}
 }
 function center(e){try{var b=e.target.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}catch(x){return [0,0]}}
+function inputVal(id){var el=$('#'+id);return el?String(el.value||'').trim():''}
+function toNum(s){var v=parseFloat(String(s).replace(',','.'));return isNaN(v)?null:v}
 
-/* ---- network actions ---- */
+/* ---- network actions: auth ---- */
 async function doAuth(){
   var email=($('#au-email').value||'').trim(),pass=$('#au-pass').value||'';
   draft.email=email;draft.pass=pass;lastErr='';
@@ -865,10 +1168,10 @@ async function doAuth(){
     var org=($('#au-org').value||'').trim(),addr=($('#au-addr').value||'').trim();
     draft.org=org;draft.addr=addr;
     if(!org){toast(t('a_need_org'));return}
-    var r2=await sb.auth.signUp({email:email,password:pass,options:{data:{role:authRole,org_name:org,address:addr}}});
-    if(r2.error){await showAuthErr(authErr(r2.error),r2.error);return}
-    if(r2.data&&r2.data.user&&r2.data.user.identities&&r2.data.user.identities.length===0){toast(t('a_exists'));return}
-    if(r2.data&&r2.data.session){draft={};await afterLogin(r2.data.user)}
+    var r2x=await sb.auth.signUp({email:email,password:pass,options:{data:{role:authRole,org_name:org,address:addr}}});
+    if(r2x.error){await showAuthErr(authErr(r2x.error),r2x.error);return}
+    if(r2x.data&&r2x.data.user&&r2x.data.user.identities&&r2x.data.user.identities.length===0){toast(t('a_exists'));return}
+    if(r2x.data&&r2x.data.session){draft={};await afterLogin(r2x.data.user)}
     else{authMode='in';draft={email:email};toast(t('a_confirm'),7000);r()}
   }
 }
@@ -876,49 +1179,68 @@ async function doLogout(){
   try{await sb.auth.signOut()}catch(e){}
   resetSession();r();
 }
-async function doAddProduct(){
-  var pn=($('#np-name').value||'').trim().slice(0,60);
-  if(!pn){toast(t('need_name'));return}
-  var row=await q(sb.from('products').insert({store_id:me.storeId,name:{tg:pn,ru:pn,en:pn},cat:'new',unit:$('#np-unit').value}).select());
-  await loadProducts();
-  var np=DB.products.filter(function(p){return p.id===row[0].id})[0];
-  if(np){var w=ws(np);w.out=true;w.qty=1}
-  r();toast(t('added'));
-}
+
+/* ---- owner actions ---- */
 async function doSend(c){
   var st=myStore();
   if(!active(st)){toast(t('no_sub'));setTab('sub');return}
   var wid=selWh();
   if(!wid){toast(t('pick_wh_first'));return}
-  var out=DB.products.filter(function(p){return ws(p).out});
+  var out=catOf(wid).filter(function(p){return ws(p).out&&avail(p)});
   if(!out.length)return;
-  await q(sb.from('requests').insert({store_id:me.storeId,warehouse_id:wid,items:out.map(function(p){return {pid:p.id,name:p.name,qty:ws(p).qty,unit:p.unit}})}).select());
+  await q(sb.from('requests').insert({store_id:me.storeId,warehouse_id:wid,items:out.map(function(p){return {pid:p.id,qty:ws(p).qty}})}).select());
   out.forEach(function(p){walk[p.id]={out:false,qty:1}});
   await loadAll();
-  burst(c[0],c[1]);toast(t('sent'));tab='reqs';lastTab=null;pushNav();r();
+  var wn=(whById(wid)||{}).name;burst(c[0],c[1]);toast(t('sent_to',N(wn)),4000);tab='reqs';lastTab=null;pushNav();r();
 }
 async function doRepeat(id){
   var rr=R(id);if(!rr)return;
-  walk={};
-  for(var i=0;i<rr.items.length;i++){
-    var it=rr.items[i],m=DB.products.filter(function(p){return p.id===it.pid||nkey(p.name)===nkey(it.name)})[0];
-    if(!m){
-      var row=await q(sb.from('products').insert({store_id:me.storeId,name:it.name,cat:'new',unit:it.unit}).select());
-      await loadProducts();
-      m=DB.products.filter(function(p){return p.id===row[0].id})[0];
-    }
-    if(m){var w=ws(m);w.out=true;w.qty=Number(it.qty)}
-  }
-  toast(t('repeated'));setTab('walk');
+  var wid=whById(rr.wh)?rr.wh:selWh();
+  if(wid){P.wh[me.id]=wid;saveP()}
+  walk={};var miss=0,cat=catOf(wid);
+  rr.items.forEach(function(it){
+    var p=cat.filter(function(x){return x.id===it.pid})[0];
+    if(p&&avail(p)){var w=ws(p);w.out=true;w.qty=p.stock!==null?Math.min(Number(it.qty),p.stock):Number(it.qty)}else miss++;
+  });
+  toast(miss?t('unit_off'):t('repeated'));setTab('walk');
 }
 async function doCancel(id){
   await q(sb.from('requests').delete().eq('id',id).select());
   await loadAll();r();toast(t('cancelled'));
 }
-async function doPaid(id,c){
-  var d=await q(sb.from('requests').update({status:'paid'}).eq('id',id).select());
+async function doRecvSet(id,i,qty){
+  var rq=R(id);if(!rq||rq.status!=='delivered')return;
+  var it=rq.items[i];
+  if(qty===null||qty<0||qty>Number(it.qty)){toast(t('rc_bad'));return}
+  var recv={};Object.keys(rq.recv).forEach(function(k){recv[k]=rq.recv[k]});recv[i]=qty;
+  await q(sb.from('requests').update({recv:recv}).eq('id',id).eq('status','delivered').select());
+  recvEdit=null;await loadAll();r();
+}
+async function doRecvUndo(id,i){
+  var rq=R(id);if(!rq||rq.status!=='delivered')return;
+  var recv={};Object.keys(rq.recv).forEach(function(k){if(String(k)!==String(i))recv[k]=rq.recv[k]});
+  await q(sb.from('requests').update({recv:recv}).eq('id',id).eq('status','delivered').select());
+  await loadAll();r();
+}
+async function doRecvFinish(id,c){
+  var d=await q(sb.from('requests').update({status:'received'}).eq('id',id).eq('status','delivered').select());
   if(!d.length)throw new Error('not updated');
-  await loadAll();burst(c[0],c[1]);r();toast(t('paid_ok'));
+  await loadAll();burst(c[0],c[1]);r();toast(t('d_added'));
+}
+async function doPayOwner(id,amount,c){
+  amount=r2(amount);
+  if(!(amount>0)){toast(t('d_bad_amount'));return}
+  await q(sb.from('request_payments').insert({request_id:id,amount:amount}).select());
+  await loadAll();if(c)burst(c[0],c[1]);r();toast(t('d_added'));
+}
+async function doPayDel(id){
+  await q(sb.from('request_payments').delete().eq('id',id).select());
+  await loadAll();r();
+}
+async function doRate(id,s){
+  var rq=R(id);
+  await q(sb.from('ratings').insert({request_id:id,store_id:rq.storeId,warehouse_id:rq.wh,stars:s}).select());
+  await loadAll();r();toast(t('rt_thanks'));
 }
 async function doPay(){
   var code=($('#paycode').value||'').trim();
@@ -926,10 +1248,10 @@ async function doPay(){
   await q(sb.from('payments').insert({store_id:me.storeId,code:code.slice(0,80)}).select());
   await loadAll();r();toast(t('pay_sent'));
 }
+/* ---- warehouse actions ---- */
 async function doAccept(id,c){
   var rq=R(id);
   if(!rq||rq.status!=='new'){toast(t('taken'));await loadAll();r();return}
-  if(rq.items.some(function(i){return !(i.price>0)})){toast(t('pr_need'));setTab('prices');return}
   var d=await q(sb.from('requests').update({status:'accepted'}).eq('id',id).eq('status','new').select());
   if(!d.length){toast(t('taken'));await loadAll();r();return}
   await loadAll();burst(c[0],c[1]);toast(t('acc_ok'));setTab('mine');
@@ -942,12 +1264,69 @@ async function doAdv(id,c){
   if(next==='delivered'){burst(c[0],c[1]);toast(t('got_pay'))}else toast(t('safe'));
   r();
 }
-async function doPrice(key,val){
-  var v=parseFloat(val);
-  if(isNaN(v)||v<0){toast(t('pr_bad'));return}
-  await q(sb.from('warehouse_prices').upsert({warehouse_id:me.whId,pkey:key,price:v},{onConflict:'warehouse_id,pkey'}).select());
-  await loadAll();toast(t('pr_saved'));r();
+async function doGoodAdd(){
+  var nm=inputVal('g-name').slice(0,80),price=toNum(inputVal('g-price')),stockS=inputVal('g-stock'),stock=stockS===''?null:toNum(stockS);
+  if(!nm||!(price>0)||(stockS!==''&&(stock===null||stock<0))){toast(t('g_need'));return}
+  await q(sb.from('warehouse_products').insert({warehouse_id:me.whId,name:nm,unit:$('#g-unit').value,price:r2(price),stock:stock}).select());
+  await loadAll();r();toast(t('g_saved'));
 }
+async function doGoodField(pid,field,raw){
+  var upd={};
+  if(field==='name'){var nm=String(raw).trim().slice(0,80);if(!nm){toast(t('g_need'));await loadAll();r();return}upd.name=nm}
+  else if(field==='price'){var v=toNum(raw);if(!(v>0)){toast(t('g_need'));await loadAll();r();return}upd.price=r2(v)}
+  else if(field==='stock'){if(String(raw).trim()==='')upd.stock=null;else{var s=toNum(raw);if(s===null||s<0){toast(t('g_need'));await loadAll();r();return}upd.stock=s}}
+  await q(sb.from('warehouse_products').update(upd).eq('id',pid).select());
+  await loadAll();r();toast(t('g_saved'));
+}
+async function doGoodToggle(pid){
+  var p=catOf(me.whId).filter(function(x){return x.id===pid})[0];if(!p)return;
+  await q(sb.from('warehouse_products').update({available:!p.available}).eq('id',pid).select());
+  await loadAll();r();
+}
+async function doGoodDelete(pid){
+  await q(sb.from('warehouse_products').delete().eq('id',pid).select());
+  delAsk=null;await loadAll();r();toast(t('a_deleted'));
+}
+function resizeImage(file,max,quality){
+  return new Promise(function(res,rej){
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){
+      var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      c.toBlob(function(b){URL.revokeObjectURL(url);b?res(b):rej(new Error('image'))},'image/jpeg',quality);
+    };
+    img.onerror=function(){rej(new Error('image'))};
+    img.src=url;
+  });
+}
+async function doPhoto(pid,file){
+  if(!file)return;
+  var blob=await resizeImage(file,720,.82);
+  var path=me.whId+'/'+pid+'.jpg';
+  var up=await sb.storage.from('product-photos').upload(path,blob,{contentType:'image/jpeg',upsert:true});
+  if(up.error)throw up.error;
+  await q(sb.from('warehouse_products').update({photo_path:path+'?v='+Date.now()}).eq('id',pid).select());
+  await loadAll();r();toast(t('g_saved'));
+}
+async function doDiscount(sid,raw){
+  var v=toNum(raw);
+  if(v===null||v<0||v>90){toast(t('c_disc_bad'));await loadAll();r();return}
+  await q(sb.from('store_discounts').upsert({warehouse_id:me.whId,store_id:sid,percent:r2(v)},{onConflict:'warehouse_id,store_id'}).select());
+  await loadAll();r();toast(t('c_disc_ok'));
+}
+async function doWhPay(id,amount,c){
+  amount=r2(amount);
+  if(!(amount>0)){toast(t('d_bad_amount'));return}
+  await q(sb.from('request_payments').insert({request_id:id,amount:amount}).select());
+  await loadAll();if(c)burst(c[0],c[1]);r();toast(t('d_added'));
+}
+async function doPayConfirm(id,c){
+  var d=await q(sb.from('request_payments').update({confirmed:true}).eq('id',id).select());
+  if(!d.length)throw new Error('not updated');
+  await loadAll();burst(c[0],c[1]);r();toast(t('d_confirmed'));
+}
+/* ---- chat ---- */
 async function doChatSend(){
   var inp=$('#cm'),txt=(inp&&inp.value||'').trim();
   if(!txt||!chatReq)return;
@@ -955,22 +1334,19 @@ async function doChatSend(){
   (DB.chats[chatReq]=DB.chats[chatReq]||[]).push({id:row[0].id,from:me.role,text:row[0].body,ts:ms(row[0].created_at)});
   r();
 }
+/* ---- admin ---- */
 async function saveMethods(arr){
   await q(sb.from('app_settings').upsert({key:'payment_methods',value:arr},{onConflict:'key'}).select());
   DB.pay=arr;r();toast(t('pm_saved'));
 }
 async function doPmAdd(){
-  var nm=($('#pm-name').value||'').trim().slice(0,40),num=($('#pm-num').value||'').trim().slice(0,40),hd=($('#pm-holder').value||'').trim().slice(0,60);
-  if(!nm||!num){toast(t('pm_need'));return}
-  await saveMethods(DB.pay.concat([{name:nm,number:num,holder:hd}]));
+  var nm=inputVal('pm-name').slice(0,40),num2=inputVal('pm-num').slice(0,40),hd=inputVal('pm-holder').slice(0,60);
+  if(!nm||!num2){toast(t('pm_need'));return}
+  await saveMethods(DB.pay.concat([{name:nm,number:num2,holder:hd}]));
 }
-async function doPmDel(i){
-  var arr=DB.pay.slice();arr.splice(parseInt(i,10),1);await saveMethods(arr);
-}
+async function doPmDel(i){var arr=DB.pay.slice();arr.splice(parseInt(i,10),1);await saveMethods(arr)}
 function copyText(txt){
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t('pm_copied'))},function(){fallbackCopy(txt)});return}
-  }catch(e){}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t('pm_copied'))},function(){fallbackCopy(txt)});return}}catch(e){}
   fallbackCopy(txt);
 }
 function fallbackCopy(txt){
@@ -979,7 +1355,7 @@ function fallbackCopy(txt){
 async function doAdmin(rpc,args,okMsg,c){
   var res=await sb.rpc(rpc,args);
   if(res.error)throw res.error;
-  await loadAll();if(c)burst(c[0],c[1]);r();toast(okMsg);
+  delAsk=null;await loadAll();if(c)burst(c[0],c[1]);r();toast(okMsg);
 }
 
 /* ================= actions ================= */
@@ -995,18 +1371,37 @@ function act(a,d,e){
     case 'auth': run(doAuth);break;
     case 'logout': run(doLogout);break;
     case 'tab': setTab(d.t);break;
-    case 'out': var p=DB.products.filter(function(x){return x.id===d.id})[0];if(p){var w=ws(p);w.out=!w.out;if(w.out&&w.qty<1)w.qty=1;buzz();r()}break;
-    case 'inc': var p1=DB.products.filter(function(x){return x.id===d.id})[0];if(p1){ws(p1).qty++;r()}break;
-    case 'dec': var p2=DB.products.filter(function(x){return x.id===d.id})[0];if(p2){var w2=ws(p2);w2.qty=Math.max(1,w2.qty-1);r()}break;
-    case 'addp': run(doAddProduct);break;
+    case 'out': var p=catOf(selWh()).filter(function(x){return x.id===d.id})[0];if(p){if(!avail(p)){toast(t('g_unavail'));break}var w=ws(p);w.out=!w.out;if(w.out&&w.qty<1)w.qty=1;buzz();r()}break;
+    case 'inc': var p1=catOf(selWh()).filter(function(x){return x.id===d.id})[0];if(p1){var w1=ws(p1);if(p1.stock!==null&&w1.qty+1>p1.stock){toast(t('g_over'));break}w1.qty++;r()}break;
+    case 'dec': var p2=catOf(selWh()).filter(function(x){return x.id===d.id})[0];if(p2){var w2=ws(p2);w2.qty=Math.max(1,w2.qty-1);r()}break;
     case 'send': run(function(){return doSend(c)});break;
     case 'repeat': run(function(){return doRepeat(d.id)});break;
     case 'cancel': run(function(){return doCancel(d.id)});break;
-    case 'paid': run(function(){return doPaid(d.id,c)});break;
+    case 'rcfull': run(function(){var rq=R(d.id);return doRecvSet(d.id,parseInt(d.i,10),Number(rq.items[parseInt(d.i,10)].qty))});break;
+    case 'rcnone': run(function(){return doRecvSet(d.id,parseInt(d.i,10),0)});break;
+    case 'rcpart': recvEdit={id:d.id,i:parseInt(d.i,10)};r();break;
+    case 'rcok': run(function(){return doRecvSet(d.id,parseInt(d.i,10),toNum(inputVal('rc-q')))});break;
+    case 'rcundo': run(function(){return doRecvUndo(d.id,parseInt(d.i,10))});break;
+    case 'rcfinish': run(function(){return doRecvFinish(d.id,c)});break;
+    case 'payfull': run(function(){var rq=R(d.id);return doPayOwner(d.id,dueOf(rq)-pendingOf(rq),c)});break;
+    case 'paypart': run(function(){return doPayOwner(d.id,toNum(inputVal('pp-'+d.id)),c)});break;
+    case 'paydel': run(function(){return doPayDel(d.id)});break;
+    case 'rate': run(function(){return doRate(d.id,parseInt(d.s,10))});break;
     case 'pay': run(doPay);break;
     case 'open': openReq=openReq===d.id?null:d.id;r();break;
     case 'accept': run(function(){return doAccept(d.id,c)});break;
     case 'adv': run(function(){return doAdv(d.id,c)});break;
+    case 'whpay': run(function(){return doWhPay(d.id,toNum(inputVal('wpa-'+d.id)),c)});break;
+    case 'payconf': run(function(){return doPayConfirm(d.id,c)});break;
+    case 'payrej': run(function(){return doPayDel(d.id)});break;
+    case 'gadd': run(doGoodAdd);break;
+    case 'gtoggle': run(function(){return doGoodToggle(d.id)});break;
+    case 'delask': delAsk=d.k+':'+d.id;r();break;
+    case 'delno': delAsk=null;r();break;
+    case 'delyes':
+      if(d.k==='prod')run(function(){return doGoodDelete(d.id)});
+      else run(function(){return doAdmin('admin_delete_account',{u:d.id},t('a_deleted'),null)});
+      break;
     case 'chat': chatReq=d.id;pushNav();r();break;
     case 'chatclose': chatReq=null;r();break;
     case 'csend': run(doChatSend);break;
@@ -1014,6 +1409,7 @@ function act(a,d,e){
     case 'block': run(function(){return doAdmin('admin_block_store',{s:d.id},t('blk_ok'),null)});break;
     case 'approve': run(function(){return doAdmin('admin_approve_payment',{p_id:d.id},t('appr_ok'),c)});break;
     case 'reject': run(function(){return doAdmin('admin_reject_payment',{p_id:d.id},t('rej_ok'),null)});break;
+    case 'whapprove': run(function(){return doAdmin('admin_approve_warehouse',{w:d.id},t('a_wh_ok'),c)});break;
     case 'pmadd': run(doPmAdd);break;
     case 'pmdel': run(function(){return doPmDel(d.i)});break;
     case 'copy': copyText(d.n);break;
@@ -1027,9 +1423,8 @@ function voice(){
   toast(t('mic_listen'));
   rec.onresult=function(ev){
     var text=ev.results[0][0].transcript.toLowerCase(),hit=0;
-    DB.products.forEach(function(p){
-      var names=[p.name.tg,p.name.ru,p.name.en];
-      if(names.some(function(n){return n&&text.indexOf(n.toLowerCase().slice(0,4))>=0})){var w=ws(p);w.out=true;hit++}
+    catOf(selWh()).forEach(function(p){
+      if(avail(p)&&p.name&&text.indexOf(p.name.toLowerCase().slice(0,4))>=0){var w=ws(p);w.out=true;hit++}
     });
     r();toast(hit?t('mic_hit',hit):t('mic_miss'));
   };
@@ -1045,7 +1440,12 @@ document.addEventListener('change',function(e){
   var el=e.target;
   if(!el)return;
   if(el.id==='whsel'&&me){P.wh[me.id]=el.value;saveP();r();return}
-  if(el.dataset&&el.dataset.pk!==undefined&&me&&me.role==='wh'){var k=el.dataset.pk,v=el.value;run(function(){return doPrice(k,v)})}
+  var ds=el.dataset||{};
+  if(me&&me.role==='wh'){
+    if(ds.pf!==undefined){var pid=ds.pid,f=ds.pf,v=el.value;run(function(){return doGoodField(pid,f,v)});return}
+    if(ds.disc!==undefined){var sid=ds.disc,dv=el.value;run(function(){return doDiscount(sid,dv)});return}
+    if(ds.photo!==undefined){var ph=ds.photo,file=el.files&&el.files[0];run(function(){return doPhoto(ph,file)});return}
+  }
 });
 document.addEventListener('input',function(e){
   if(e.target&&e.target.id==='srch'){Q=e.target.value;r()}
@@ -1056,6 +1456,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&tg&&(tg.id==='au-email'||tg.id==='au-pass'||tg.id==='au-org'||tg.id==='au-addr')){e.preventDefault();act('auth',{},e);return}
   if((e.key==='Enter'||e.key===' ')&&tg&&tg.matches&&tg.matches('[role="button"][data-a]')){e.preventDefault();tg.click()}
 });
+
 /* web install support: builds a manifest only when served from a real website */
 try{
   if((location.protocol==='https:'||location.protocol==='http:')&&location.hostname!=='localhost'){
